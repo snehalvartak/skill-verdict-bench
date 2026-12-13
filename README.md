@@ -2,7 +2,7 @@
 
 How well does a decision model detect malicious agent skills?
 
-**Dashboard: https://snehalvartak.github.io/skill-verdict-bench/** (experiments 001 to 005: score distributions, ROC, where each method fails, and one skill across every experiment and SkillScreen).
+[Overview](https://snehalvartak.github.io/skill-verdict-bench/) · [Detailed experiment results](https://snehalvartak.github.io/skill-verdict-bench/results.html) (experiments 001 to 005: score distributions, ROC, where each method fails, and one skill across every experiment and SkillScreen).
 
 ## Experiment 005 · What five targeted questions add
 

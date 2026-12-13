@@ -1,0 +1,46 @@
+* {box-sizing:border-box}
+body {margin:auto; width:min(1130px,91%); color:#142e32; background:#f8f9f5; font:17px/1.55 system-ui,sans-serif}
+header,footer,nav,strong,.button,.switch {display:flex; align-items:center; gap:12px}
+header,footer {justify-content:space-between; padding:22px 0; flex-wrap:wrap}
+header {border-bottom:1px solid #ced9d4; letter-spacing:-.03em}
+nav {gap:24px; font-size:15px}
+a {color:#075958; font-weight:600; text-underline-offset:5px}
+nav a {text-decoration:none}
+nav [aria-current],a:hover {text-decoration:underline}
+.intro,.columns,.pair {display:grid; gap:6%; align-items:center}
+.intro {grid-template-columns:1.12fr 1fr; padding:clamp(32px,5vw,76px) 0}
+small {font:bold 12px/1.5 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.09em; color:#096662}
+h1,h2,h3,p,figure {margin:0}
+h1 {font:normal clamp(52px,6.1vw,84px)/1.02 Georgia,serif; letter-spacing:-.052em; margin:20px 0 28px; text-wrap:balance}
+p {color:#43575b; margin-top:16px}
+b {color:#142e32}
+.button {background:#075958; width:fit-content; color:white; border-radius:8px; padding:13px 20px; margin-top:30px; text-decoration:none; font-size:16px}
+.button:hover {background:#093b3b}
+.button span {font-size:22px}
+figure {background:#10383c; padding:clamp(22px,3vw,40px); border-radius:20px; color:white}
+figure small,.pair strong {color:#9eebbf}
+h2 {font-size:clamp(24px,2.3vw,32px); letter-spacing:-.04em; line-height:1.15; margin:12px 0 20px}
+.switch {background:#092c30; border-radius:9px; gap:2px; padding:4px}
+button {flex:1; background:none; color:#dbebe7; cursor:pointer; border:0; border-radius:6px; padding:10px 2px; font:bold 14px system-ui}
+button[aria-pressed=true] {background:#e5f8ee; color:#123f3b}
+button:focus-visible {outline:3px solid #ffc48e}
+figure p,figcaption {font-size:14px; color:#d2e5e4}
+.pair {grid-template-columns:1fr 1fr; gap:12%; margin:22px 0; font-size:15px}
+.pair strong {font:normal 46px/1.2 Georgia,serif}
+.matrix {display:grid; grid-template-columns:repeat(10,1fr); gap:4px; margin-top:10px}
+i {background:#36585a; aspect-ratio:1; border-radius:2px}
+.hit {background:#9eebbf}
+.pair>div+div .hit {background:#ffbc88}
+.pair>div+div strong {color:#ffbc88}
+.notes,footer {border-top:1px solid #ced9d4}
+.notes {padding:44px 0}
+.columns {grid-template-columns:repeat(3,1fr); align-items:start; font-size:16px; margin-top:32px}
+footer {font-size:14px}
+@media(max-width:820px){
+  .intro,.columns {grid-template-columns:1fr;gap:32px}
+  body {max-width:600px}
+  .matrix {gap:3px}
+  nav {gap:16px}
+  .pair {gap:8%;font-size:14px}
+  button {font-size:13px}
+}

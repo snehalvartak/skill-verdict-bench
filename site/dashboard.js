@@ -1,6 +1,29 @@
 import {S, writeURL, sl2v} from './state.js';
 import {createStats} from './stats.js';
 
+// Keep anchor destinations below the control bar when labels wrap.
+const controls = document.querySelector('.bar');
+if ('ResizeObserver' in window) {
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--bar-height', controls.offsetHeight + 'px');
+  }).observe(controls);
+}
+
+// Use the same section list for compact navigation on small screens.
+const rail = document.querySelector('.rail');
+const jump = document.createElement('select');
+jump.className = 'section-jump';
+jump.setAttribute('aria-label', 'Jump to section');
+jump.add(new Option('Jump to section…', ''));
+for (const link of rail.querySelectorAll('a')) {
+  jump.add(new Option(link.textContent, link.hash));
+}
+jump.onchange = () => {
+  if (jump.value) location.hash = jump.value;
+  jump.selectedIndex = 0;
+};
+rail.after(jump);
+
 Promise.all([fetch("data.json").then(r=>r.json()),fetch("questions.json").then(r=>r.json())]).then(([RAW,Q])=>{
 const QT=Object.fromEntries(Q.sets.ast10.map(c=>[c.id,c.text])),QY=Object.fromEntries(Q.sets.ast10.map(c=>[c.id,c.yes]));QT.generic=Q.sets["generic-1q"][0].text;QY.generic=Q.sets["generic-1q"][0].yes;
 const K4=["AST01","AST02","AST03","AST04","AST05","generic"];
@@ -174,11 +197,12 @@ function hero(){
   const A=P().auc.logreg,G=P().auc.generic,d=P().vs.logreg,hi=P().src.indexOf('SkillHarm'),rest=hi<0?null:SK().filter(s=>s[2]!==hi);
   const wo=rest?` Without SkillHarm: ${f3(auRows(rest,'logreg'))} against ${f3(auRows(rest,'generic'))}`+(P().nh?` (difference ${sg(P().nh.vs_generic.logreg.diff)}, 95% ${ci(P().nh.vs_generic.logreg.ci)}, exploratory)`:'')+'. '+(S.p==='sd'?'On this test set the advantage comes from that one source.':'The advantage holds without it.'):'';
   const cav=S.p==='sd'?'<b>Caveat.</b> Most malicious skills in this set come from one source (SkillHarm), whose payload is in a file the benchmark text does not include.':'<b>Note.</b> Skills here come from sources and structures not used for fitting.';
-  $('hero').innerHTML=`<div class="filt" style="margin:0 0 10px"><span class="lb" style="margin:0">Test set</span><div class="seg">${[['sd','Source-disjoint'],['msd','Structurally disjoint']].map(([k,l])=>`<button type="button" data-p="${k}" aria-pressed="${S.p===k}">${l}</button>`).join('')}</div></div>
-  <div class="kpis"><div class="kpi"><span>Five targeted questions · logistic regression</span><b>${f3(A.auc)}</b><small>AUROC ${ci(A.ci)}</small></div><div class="kpi"><span>One generic question</span><b>${f3(G.auc)}</b><small>AUROC ${ci(G.ci)}</small></div><div class="kpi"><span>Difference (paired)</span><b style="color:var(--good)">+${d.diff.toFixed(2)}</b><small>95% ${ci(d.ci)}</small></div></div>
+  $('hero').innerHTML=`<div class="scoreboard"><div class="filt"><span class="lb">Experiment 005 · AUROC</span><div class="seg">${[['sd','Source-disjoint'],['msd','Structurally disjoint']].map(([k,l])=>`<button type="button" data-p="${k}" aria-pressed="${S.p===k}">${l}</button>`).join('')}</div></div>
+  <div class="kpis"><div class="kpi"><span>Five targeted questions</span><b>${f3(A.auc)}</b><small>95% CI ${ci(A.ci)}</small></div><div class="kpi"><span>One generic question</span><b>${f3(G.auc)}</b><small>95% CI ${ci(G.ci)}</small></div><div class="kpi"><span>Paired difference</span><b style="color:var(--good)">+${d.diff.toFixed(2)}</b><small>95% CI ${ci(d.ci)}</small></div></div>
+  <div class="definition">AUROC measures how often a malicious skill ranks above a safe one. A coin flip scores 0.5. The five-question score uses logistic regression.</div></div>
   <p class="interp"><b>At the validation cutoff for ≤5% false positives</b>, logistic regression caught <b>${pc(fixed.tpr)}</b> of malicious skills and flagged <b>${pc(fixed.fpr)}</b> of benign skills on test. Scored ${SK().length-fixed.un} of ${SK().length}. This summary stays fixed as you explore thresholds.</p>
   <p class="interp" style="margin:0">${cav}${wo}</p>
-  <p class="interp" style="margin:6px 0 0">AUROC is the chance that a random malicious skill scores above a random benign one; 0.5 is a coin flip. Model: <code>${RAW.model}</code> hosted through OpenRouter (version unpinned), ${P().sk.length.toLocaleString()} test skills. SkillScreen, GPT-5.5 and TypeSafe numbers are published models scored by their authors: descriptive only.</p>
+  <details class="context"><summary>Model and comparison notes</summary><p class="interp"><b>Model</b> <code>${RAW.model}</code> hosted through OpenRouter (version unpinned), ${P().sk.length.toLocaleString()} test skills. SkillScreen, GPT-5.5 and TypeSafe numbers are published models scored by their authors: descriptive only.</p></details>
   <div class="row"><button type="button" class="ghost" id="copy">Copy link to this view</button><a href="https://github.com/snehalvartak/skill-verdict-bench">Code and write-ups</a><a href="#failures">Where it fails</a></div>`;
   $('copy').onclick=async e=>{try{await navigator.clipboard.writeText(location.href);e.target.textContent='Copied'}catch(_){e.target.textContent='Copy failed; use the address bar'}setTimeout(()=>e.target.textContent='Copy link to this view',1800)};
   for(const b of $('hero').querySelectorAll('button[data-p]'))b.onclick=()=>setP(b.dataset.p)}

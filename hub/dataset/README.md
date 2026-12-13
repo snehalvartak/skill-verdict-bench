@@ -16,7 +16,7 @@ configs:
 
 # Can a decision model spot a malicious skill?
 
-[Interactive Space](https://huggingface.co/spaces/snehal-vartak/skill-verdict-bench) · [Reproduction notebook](./reproduce.ipynb) · [Experiment 005](https://github.com/snehalvartak/skill-verdict-bench/blob/cee9bef12079a234b2a9d832bdbf2ec9539114af/docs/experiments/005-full-method-set.md)
+[Interactive dashboard](https://snehalvartak.github.io/skill-verdict-bench/results.html) · [Interactive Space](https://huggingface.co/spaces/snehal-vartak/skill-verdict-bench) · [Reproduction notebook](./reproduce.ipynb) · [Experiment 005](https://github.com/snehalvartak/skill-verdict-bench/blob/cee9bef12079a234b2a9d832bdbf2ec9539114af/docs/experiments/005-full-method-set.md)
 
 These are saved predictions from **Clef Flash**, a decision model served by Cloudflare through OpenRouter. Each row represents one skill in one evaluation protocol. No skill instructions, executable files or credentials are included.
 

@@ -4,6 +4,19 @@ How well does a decision model detect malicious agent skills?
 
 **Dashboard: https://snehalvartak.github.io/skill-verdict-bench/** (experiments 001 to 005: score distributions, ROC, where each method fails, and one skill across every experiment and SkillScreen).
 
+## Experiment 005 · What five targeted questions add
+
+On the structurally disjoint test set, combining five separate answers with logistic regression improved AUROC by **0.128** over one generic question. Removing SkillHarm in an exploratory analysis left a gain of **0.121** (95% paired interval 0.097 to 0.143). On the source-disjoint set, the gain fell to **0.008** (−0.009 to 0.027) after that exclusion. SkillHarm often references a setup file outside the text available to the model.
+
+| Test set | Generic AUROC | Targeted max AUROC | Targeted logistic AUROC | Logistic recall | Logistic false positive rate | Logistic scored |
+|---|---:|---:|---:|---:|---:|---:|
+| Source-disjoint | 0.518 | 0.672 | 0.658 | 16.9% | 4.6% | 1,384 / 1,384 |
+| Structurally disjoint | 0.703 | 0.824 | 0.831 | 60.0% | 6.7% | 1,944 / 1,947 |
+
+The maximum uses the highest of five scores. The dashboard headline uses logistic regression fitted on training data. Recall and false positive rates above use a cutoff selected for at most 5% false positives on validation. The test rate can exceed that target. Missing scores are excluded from these rates. See [experiment 005](docs/experiments/005-full-method-set.md) for paired comparisons and [raw results](results/exp005/) for predictions.
+
+## Methods
+
 This repo is an evaluation harness. It sends each skill's `SKILL.md` text to a decision model (`clef-flash`, served locally by Ollama through `POST /v1/systemone`, or hosted through OpenRouter), turns the model's probability scores into verdicts, and scores them against labeled skills. Three methods are compared:
 
 | Method | What it does |
@@ -30,7 +43,7 @@ The model's scores are low, so 0.5 is too strict. Ranked by score without a thre
 
 Experiment 002 ran the controls: with the max-of-five and batching held fixed, the AST10 questions still beat generic paraphrases by +0.12 AUC (95% CI +0.05 to +0.20). Batching does not change the aggregate ranking. See [`docs/experiments/002-controls.md`](docs/experiments/002-controls.md). The experiment logs in `docs/experiments/` are written to double as blog material.
 
-Experiments 003 to 005 move to SkillScreen's own test sets, with thresholds and the combination chosen on separate validation data. On the source-disjoint set (1,384 skills) the five questions reach AUROC 0.67 against 0.52 for the generic question, but that gap comes from one source, SkillHarm: its malicious skills point to a setup file that is not in the data, so no text-only prompt can see a payload. Without SkillHarm the generic question scores 0.96 and the targeted questions 0.95 to 0.97, level (an exploratory check, not pre-registered). On the structurally disjoint set (1,947) the five questions reach 0.83 against 0.70, and the advantage holds without SkillHarm (about +0.12 AUROC). They are level with SkillScreen's TypeSafe baseline overall; SkillScreen's fine-tuned model (0.90 and 0.99) and a GPT-5.5 judge score higher, and SkillScreen also reads `SKILL.md` only. Experiment 005 re-ran everything on one hosted model and reproduced 004 exactly. Splitting the five questions into five calls is not distinguishable from batching them on the source-disjoint set. See [`docs/experiments/004-skillscreen-cohorts.md`](docs/experiments/004-skillscreen-cohorts.md) and [`005-full-method-set.md`](docs/experiments/005-full-method-set.md), and the raw output in `results/`. The experiment logs in `docs/experiments/` are written to double as blog material.
+Experiment 003 separated threshold selection from evaluation. [Experiment 004](docs/experiments/004-skillscreen-cohorts.md) evaluated SkillScreen cohorts. Experiment 005 repeated the shared methods and added the one-call comparison. SkillScreen’s fine-tuned model and the GPT-5.5 judge scored higher overall. Their published scores are descriptive comparisons.
 
 ## Run it
 
@@ -38,7 +51,7 @@ Requires Python 3.11+, [uv](https://docs.astral.sh/uv/) and a running [Ollama](h
 
 ```bash
 uv sync
-uv run pytest -q                                   # 122 tests, no Ollama needed
+uv run pytest -q                                   # no Ollama needed
 uv run python -m svb.run --n 200 --seed 0          # prints a run dir under runs/
 uv run python -m svb.score runs/<run_id>           # metrics, AUC and threshold-sweep tables
 uv run python -m svb.heldout --train runs/<train> --val runs/<val> --test runs/<test>   # held-out evaluation
@@ -61,8 +74,12 @@ Hosted decision models run through OpenRouter with the same methods. The key is 
 
 ```bash
 OPENROUTER_API_KEY=... uv run python -m svb.run --backend openrouter --model cloudflare/clef-flash \
-  --provider cloudflare --methods ast10 generic-1q --workers 8 --max-cost 1 --n 200 --seed 0
+  --provider cloudflare --methods ast10 generic-1q --max-cost 1 --n 200 --seed 0
 ```
+
+With `--max-cost`, the runner checks logged spend before the model probe and after each job. It limits concurrency to one job even when `--workers` is higher. The provider reports cost after completion, so a probe or one skill-method job (up to five calls for `ast10-split`) can exceed the remaining budget. Use a provider-side limit for a hard ceiling. Without a cap, `--workers` controls concurrency.
+
+Prediction rows record provider-reported usage and any returned model revision, version or system fingerprint. A provider alias can change over time. Probe charges and costs of failed rows removed during resume are stored in `extra-usage.jsonl`. Previously discarded or unreported charges cannot be recovered.
 
 Experiment 004 runs unattended on hosted `cloudflare/clef-flash`, served by Cloudflare only (pre-registration amendments 1 and 2): export `OPENROUTER_API_KEY`, then `bash scripts/exp004_overnight.sh` (start it with `nohup`; see `docs/superpowers/plans/2026-10-19-overnight-brief.md`). It resumes where it stopped and writes `runs/exp004/summary.md`.
 

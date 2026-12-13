@@ -203,3 +203,46 @@ def test_local_runs_keep_their_config_keys_and_rows(tmp_path, monkeypatch):
     cfg = json.loads((out / "config.json").read_text())
     assert not {"backend", "state_format"} & set(cfg) and cfg["model"] == "clef-flash"
     assert all("usage" not in json.loads(l) for l in (out / "predictions.jsonl").read_text().splitlines())
+
+
+def test_capped_workers_and_exhausted_resume(tmp_path, monkeypatch):
+    import pytest
+    _fake_hosted(monkeypatch)
+    out = tmp_path / "run"
+    kw = dict(n=5, methods=["generic-1q"], df=_hosted_df(5), backend="openrouter",
+              model="typesafe/jev-1.14", workers=5, max_cost=0.01)
+    with pytest.raises(RuntimeError, match="reached --max-cost"):
+        runmod.run(out=out, **kw)
+    assert len((out / "predictions.jsonl").read_text().splitlines()) == 1
+    monkeypatch.setattr(runmod, "model_digest", lambda: pytest.fail("paid probe"))
+    with pytest.raises(RuntimeError, match="reached --max-cost"):
+        runmod.run(resume=out, **kw)
+
+
+def test_retry_preserves_cost(tmp_path):
+    pred = tmp_path / "predictions.jsonl"
+    pred.write_text('{"flag": null, "usage": {"cost": 0.05}}\n{"torn"')
+    assert runmod._spent(tmp_path) == 0.05
+    runmod._read_done(pred)
+    assert runmod._spent(tmp_path) == 0.05
+
+
+def test_probe_cost_and_revision_are_logged_before_scoring(tmp_path, monkeypatch):
+    import pytest
+    from svb import systemone
+
+    monkeypatch.setenv("OPENROUTER_API_KEY", "k")
+    calls = []
+    def post(body):
+        calls.append(body)
+        return {"model": "alias", "provider": "test", "model_revision": "v42",
+                "usage": {"cost": 0.02}}
+    monkeypatch.setattr(systemone, "_post_openrouter", post)
+    out = tmp_path / "run"
+    with pytest.raises(RuntimeError, match="reached --max-cost"):
+        runmod.run(out=out, n=1, methods=["generic-1q"], df=_hosted_df(1),
+                   backend="openrouter", model="alias", max_cost=0.01)
+    assert len(calls) == 1
+    assert runmod._spent(out) == 0.02
+    assert json.loads((out / "extra-usage.jsonl").read_text())["usage"]["model_revision"] == ["v42"]
+    assert not (out / "predictions.jsonl").read_text()

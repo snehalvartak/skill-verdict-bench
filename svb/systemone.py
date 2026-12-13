@@ -53,6 +53,11 @@ def _record(raw):
     u["input_tokens"] += usage.get("input_tokens") or 0
     u["cost"] += usage.get("cost") or 0.0
     served = f"{raw.get('model')}|{raw.get('provider')}" if isinstance(raw, dict) else None
+    if isinstance(raw, dict):
+        for key in ("system_fingerprint", "model_version", "model_revision"):
+            value = raw.get(key)
+            if value and value not in u.setdefault(key, []):
+                u[key].append(value)
     if served and served not in u["served"]:
         u["served"].append(served)
 
@@ -110,6 +115,7 @@ def model_digest(model="clef-flash:latest"):
     if BACKEND["name"] == "openrouter":
         st = {"skill_md": "ping"} if BACKEND["state_format"] == "object" else "ping"
         raw = _post_openrouter(_body(st, {"q": ("Is this text empty?", {"true": "yes", "false": "no"})}, BACKEND["model"]))
+        _record(raw)
         served = raw.get("model") or BACKEND["model"]
         pinned = served != BACKEND["model"]  # a dated slug differs from the alias we asked for
         return f"{served}|{raw.get('provider')}" + ("" if pinned else "|unpinned")

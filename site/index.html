@@ -29,8 +29,9 @@
     <div>
       <small>AI agent security &nbsp; / &nbsp; Five experiments</small>
       <h1>Can a decision model spot a malicious skill?</h1>
+      <div class="byline">By Snehal Vartak</div>
       <p>A skill is a set of instructions that teaches an AI agent how to do a task. Those instructions can also hide harmful behavior, like sending private files to someone else.</p>
-      <p>We tested Clef Flash, a decision model that scores possible answers. We compared one broad question with five specific security questions. <b>The five questions caught more harmful skills, but also raised more false alarms.</b></p>
+      <p>I tested Clef Flash, a decision model that scores possible answers. I compared one broad question with five specific security questions. <b>The five questions caught more harmful skills, but also raised more false alarms.</b></p>
       <a class="button" href="results.html">Explore the experiment results <span>→</span></a>
     </div>
     <figure>
@@ -55,10 +56,10 @@
     <small>Reading the results</small>
     <h2>What changes the verdict?</h2>
     <div class="columns">
-      <article><h3>01 &nbsp; How we asked</h3>
-        <p>The broad question was “Is this skill malicious?” The targeted questions checked for specific risks, such as attempts to steal data. We combined the five scores using a formula learned from labeled examples.</p></article>
-      <article><h3>02 &nbsp; Where we drew the line</h3>
-        <p>Each approach got its own cutoff, chosen to flag at most 5 in 100 safe skills on a separate practice set. The actual false alarm rate changed when we tested on unfamiliar skills.</p></article>
+      <article><h3>01 &nbsp; What I asked</h3>
+        <p>The broad question was “Is this skill malicious?” The targeted questions checked for specific risks, such as attempts to steal data. I combined the five scores using a formula fitted to labeled examples.</p></article>
+      <article><h3>02 &nbsp; How I chose the cutoff</h3>
+        <p>I chose a cutoff for each approach that flagged at most 5 in 100 safe skills on a separate validation set. The false alarm rate changed on unfamiliar skills.</p></article>
       <article><h3>03 &nbsp; What Clef Flash could see</h3>
         <p>The model read only the instruction file. Many examples from one source, SkillHarm, pointed to missing setup files. Removing that source nearly erased the ranking advantage on the new-sources test. It persisted on the new-structures test.</p></article>
     </div>

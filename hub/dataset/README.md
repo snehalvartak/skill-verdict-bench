@@ -40,7 +40,7 @@ sd = rows.filter(lambda row: row["protocol"] == "sd")
 | logreg | Logistic regression fitted to the five scores on 300 training skills per protocol. |
 | ast10 | Maximum of the same five checks in one batched call. |
 
-Higher scores indicate greater concern. Blank cells mean unavailable scores. Never replace them with zero. The notebook restricts paired comparisons to rows with both scores. These rounded scores come from the [dashboard snapshot](https://github.com/snehalvartak/skill-verdict-bench/blob/cee9bef12079a234b2a9d832bdbf2ec9539114af/site/data.json). We flattened the rows and excluded external models and earlier runs.
+Higher scores indicate greater concern. Blank cells mean unavailable scores. Never replace them with zero. The notebook restricts paired comparisons to rows with both scores. These rounded scores come from the [dashboard snapshot](https://github.com/snehalvartak/skill-verdict-bench/blob/cee9bef12079a234b2a9d832bdbf2ec9539114af/site/data.json). The export flattens the rows and excludes external models and earlier runs.
 
 ## Intended use and limitations
 
@@ -56,6 +56,6 @@ Yue Wang, Yi Liu, Gelei Deng, Ying Zhang, Yuekang Li, Zhenyu Chen and Leo Zhang 
 
 Jerrold Huang, Junwei Quan, Saiyue Lyu, Zihan Guo and Yingqiang Ge (2026). [SkillScreen: High-Recall Screening of Malicious Agent Skills with Decision Models](https://arxiv.org/abs/2610.17727).
 
-We adapted benchmark IDs, labels and source metadata from [ProtectSkills/MaliciousSkillBench](https://huggingface.co/datasets/ProtectSkills/MaliciousSkillBench/tree/d4b42ce5766a6e0359c987cf59c1007cb3795a90) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [source registry](https://huggingface.co/datasets/ProtectSkills/MaliciousSkillBench/blob/d4b42ce5766a6e0359c987cf59c1007cb3795a90/source_registry.csv) for the contributing collections. We followed the SkillScreen evaluation protocols. Only the dashboard includes their published comparison scores, matched by ID, rounded and summarized under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Skill Verdict Bench adapted benchmark IDs, labels and source metadata from [ProtectSkills/MaliciousSkillBench](https://huggingface.co/datasets/ProtectSkills/MaliciousSkillBench/tree/d4b42ce5766a6e0359c987cf59c1007cb3795a90) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [source registry](https://huggingface.co/datasets/ProtectSkills/MaliciousSkillBench/blob/d4b42ce5766a6e0359c987cf59c1007cb3795a90/source_registry.csv) for the contributing collections. The study follows SkillScreen’s evaluation protocols. The dashboard includes the SkillScreen authors’ published comparison scores, matched by ID, rounded and summarized under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 The [OWASP Agentic Skills Top 10](https://owasp.github.io/www-project-agentic-skills-top-10/) inspired the five checks. Snehal Vartak conducted the independent Clef Flash comparisons for Skill Verdict Bench using Cloudflare through OpenRouter.

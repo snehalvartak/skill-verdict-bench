@@ -176,21 +176,21 @@ def _f(x):
     return "n/a" if x is None else f"{x:.3f}"
 
 def report(res, t, gate):
-    out = [f"Skills compared: {res['n']} of SkillScreen's {res['cohort']}. Ours cut at {t}, theirs at 0.5.", "",
+    out = [f"Skills compared: {res['n']} of SkillScreen's {res['cohort']}. Skill Verdict Bench cutoff {t}, SkillScreen reference cutoff 0.5.", "",
            "| method | skills | AUROC | FPR@99 | recall | FPR |", "|---|---|---|---|---|---|"]
-    out += [f"| {r['method']} | {r['n']} | {_f(r['auroc'])} | {_f(r['fpr99'])} | {_f(r['recall'])} | {_f(r['fpr'])} |"
+    out += [f"| {'Skill Verdict Bench' if r['method'] == 'ours' else r['method']} | {r['n']} | {_f(r['auroc'])} | {_f(r['fpr99'])} | {_f(r['recall'])} | {_f(r['fpr'])} |"
             for r in res["rows"]]
-    out += ["", f"| source | label | skills | ours flagged | {gate} flagged |", "|---|---|---|---|---|"]
+    out += ["", f"| source | label | skills | Skill Verdict Bench flagged | {gate} flagged |", "|---|---|---|---|---|"]
     for s in sorted(res["by_source"]):
         for label in (1, 0):
             if label in res["by_source"][s]:
                 n, a, b = res["by_source"][s][label]
                 out.append(f"| {s} | {'malicious' if label else 'benign'} | {n} | {a} | {b} |")
     c = res["cascade"]
-    out += ["", f"Cascade ({gate} flags, then ours must also flag): recall {_f(c['recall'])}, FPR {_f(c['fpr'])}"]
+    out += ["", f"Cascade ({gate} flags, then Skill Verdict Bench must also flag): recall {_f(c['recall'])}, FPR {_f(c['fpr'])}"]
     for name, pd in res.get("paired", {}).items():
         lo, hi = pd["ci"]
-        out.append(f"Paired AUROC, ours - {name}: {_f(pd['diff'])} [{_f(lo)}, {_f(hi)}] on {pd['n']} skills")
+        out.append(f"Paired AUROC, Skill Verdict Bench - {name}: {_f(pd['diff'])} [{_f(lo)}, {_f(hi)}] on {pd['n']} skills")
     return "\n".join(out)
 
 def main(argv=None):

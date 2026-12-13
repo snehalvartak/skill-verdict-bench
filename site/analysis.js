@@ -90,7 +90,7 @@ export function setupAnalysis({S, writeURL, K, NAME, SK, v, stats, source, roc, 
     $('meaning').textContent = method==='logreg' ? terms['Targeted logreg'] :
       ['max','ast10'].includes(method) ? 'A maximum over five checks has no automatic probability interpretation.' :
       method==='generic' ? 'This is the decision model’s answer score for the broad question.' :
-      'This check scores one specific risk. Here we compare it with the broader malicious label.';
+      'This check scores one specific risk. This chart compares that score with the broader malicious label.';
     const results = measures.map(k => cached('cal:'+k, () => calibration(SK().map(s=>[v(s,k),s[1]]))));
     const selected = results[measures.indexOf(method)];
     let marks = '<path class="ref" d="M0 0L340 -220"/>';

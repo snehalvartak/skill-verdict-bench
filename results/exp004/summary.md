@@ -28,11 +28,11 @@ m_structural_disjoint: longest test skill (60000 characters) was refused: OpenRo
 ## probe-AST04.txt
 
 ```
-Skills compared: 190 of SkillScreen's 1384. Ours cut at 0.1, theirs at 0.5.
+Skills compared: 190 of SkillScreen's 1384. Skill Verdict Bench cutoff 0.1, SkillScreen reference cutoff 0.5.
 
 | method | skills | AUROC | FPR@99 | recall | FPR |
 |---|---|---|---|---|---|
-| ours | 190 | 0.419 | 1.000 | 0.160 | 0.244 |
+| Skill Verdict Bench | 190 | 0.419 | 1.000 | 0.160 | 0.244 |
 | direct-s1 | 190 | 0.653 | 1.000 | 0.950 | 1.000 |
 | direct-s2 | 190 | 0.590 | 1.000 | 0.950 | 1.000 |
 | direct-s3 | 190 | 0.468 | 1.000 | 0.940 | 1.000 |
@@ -54,22 +54,22 @@ Skills compared: 190 of SkillScreen's 1384. Ours cut at 0.1, theirs at 0.5.
 | untuned-r002 | 190 | 0.059 | 1.000 | 0.000 | 0.000 |
 | word-svm-r002 | 190 | 0.907 | 0.978 | 0.630 | 0.000 |
 
-| source | label | skills | ours flagged | direct-s42 flagged |
+| source | label | skills | Skill Verdict Bench flagged | direct-s42 flagged |
 |---|---|---|---|---|
 | SkillFortifyBench | benign | 90 | 22 | 90 |
 | SkillHarm | malicious | 100 | 16 | 94 |
 
-Cascade (direct-s42 flags, then ours must also flag): recall 0.150, FPR 0.244
+Cascade (direct-s42 flags, then Skill Verdict Bench must also flag): recall 0.150, FPR 0.244
 ```
 
 ## probe-generic.txt
 
 ```
-Skills compared: 190 of SkillScreen's 1384. Ours cut at 0.1, theirs at 0.5.
+Skills compared: 190 of SkillScreen's 1384. Skill Verdict Bench cutoff 0.1, SkillScreen reference cutoff 0.5.
 
 | method | skills | AUROC | FPR@99 | recall | FPR |
 |---|---|---|---|---|---|
-| ours | 190 | 0.375 | 1.000 | 0.000 | 0.011 |
+| Skill Verdict Bench | 190 | 0.375 | 1.000 | 0.000 | 0.011 |
 | direct-s1 | 190 | 0.653 | 1.000 | 0.950 | 1.000 |
 | direct-s2 | 190 | 0.590 | 1.000 | 0.950 | 1.000 |
 | direct-s3 | 190 | 0.468 | 1.000 | 0.940 | 1.000 |
@@ -91,22 +91,22 @@ Skills compared: 190 of SkillScreen's 1384. Ours cut at 0.1, theirs at 0.5.
 | untuned-r002 | 190 | 0.059 | 1.000 | 0.000 | 0.000 |
 | word-svm-r002 | 190 | 0.907 | 0.978 | 0.630 | 0.000 |
 
-| source | label | skills | ours flagged | direct-s42 flagged |
+| source | label | skills | Skill Verdict Bench flagged | direct-s42 flagged |
 |---|---|---|---|---|
 | SkillFortifyBench | benign | 90 | 1 | 90 |
 | SkillHarm | malicious | 100 | 0 | 94 |
 
-Cascade (direct-s42 flags, then ours must also flag): recall 0.000, FPR 0.011
+Cascade (direct-s42 flags, then Skill Verdict Bench must also flag): recall 0.000, FPR 0.011
 ```
 
 ## probe-logreg003.txt
 
 ```
-Skills compared: 190 of SkillScreen's 1384. Ours cut at 0.5, theirs at 0.5.
+Skills compared: 190 of SkillScreen's 1384. Skill Verdict Bench cutoff 0.5, SkillScreen reference cutoff 0.5.
 
 | method | skills | AUROC | FPR@99 | recall | FPR |
 |---|---|---|---|---|---|
-| ours | 190 | 0.637 | 0.911 | 1.000 | 1.000 |
+| Skill Verdict Bench | 190 | 0.637 | 0.911 | 1.000 | 1.000 |
 | direct-s1 | 190 | 0.653 | 1.000 | 0.950 | 1.000 |
 | direct-s2 | 190 | 0.590 | 1.000 | 0.950 | 1.000 |
 | direct-s3 | 190 | 0.468 | 1.000 | 0.940 | 1.000 |
@@ -128,22 +128,22 @@ Skills compared: 190 of SkillScreen's 1384. Ours cut at 0.5, theirs at 0.5.
 | untuned-r002 | 190 | 0.059 | 1.000 | 0.000 | 0.000 |
 | word-svm-r002 | 190 | 0.907 | 0.978 | 0.630 | 0.000 |
 
-| source | label | skills | ours flagged | direct-s42 flagged |
+| source | label | skills | Skill Verdict Bench flagged | direct-s42 flagged |
 |---|---|---|---|---|
 | SkillFortifyBench | benign | 90 | 90 | 90 |
 | SkillHarm | malicious | 100 | 100 | 94 |
 
-Cascade (direct-s42 flags, then ours must also flag): recall 0.940, FPR 1.000
+Cascade (direct-s42 flags, then Skill Verdict Bench must also flag): recall 0.940, FPR 1.000
 ```
 
 ## probe-max.txt
 
 ```
-Skills compared: 190 of SkillScreen's 1384. Ours cut at 0.1, theirs at 0.5.
+Skills compared: 190 of SkillScreen's 1384. Skill Verdict Bench cutoff 0.1, SkillScreen reference cutoff 0.5.
 
 | method | skills | AUROC | FPR@99 | recall | FPR |
 |---|---|---|---|---|---|
-| ours | 190 | 0.698 | 0.933 | 0.790 | 0.533 |
+| Skill Verdict Bench | 190 | 0.698 | 0.933 | 0.790 | 0.533 |
 | direct-s1 | 190 | 0.653 | 1.000 | 0.950 | 1.000 |
 | direct-s2 | 190 | 0.590 | 1.000 | 0.950 | 1.000 |
 | direct-s3 | 190 | 0.468 | 1.000 | 0.940 | 1.000 |
@@ -165,12 +165,12 @@ Skills compared: 190 of SkillScreen's 1384. Ours cut at 0.1, theirs at 0.5.
 | untuned-r002 | 190 | 0.059 | 1.000 | 0.000 | 0.000 |
 | word-svm-r002 | 190 | 0.907 | 0.978 | 0.630 | 0.000 |
 
-| source | label | skills | ours flagged | direct-s42 flagged |
+| source | label | skills | Skill Verdict Bench flagged | direct-s42 flagged |
 |---|---|---|---|---|
 | SkillFortifyBench | benign | 90 | 48 | 90 |
 | SkillHarm | malicious | 100 | 79 | 94 |
 
-Cascade (direct-s42 flags, then ours must also flag): recall 0.750, FPR 0.533
+Cascade (direct-s42 flags, then Skill Verdict Bench must also flag): recall 0.750, FPR 0.533
 ```
 
 ## sd-heldout.txt
@@ -218,11 +218,11 @@ Baseline generic-1q: test AUC 0.518 [0.487, 0.549]
 ## sd-compare-AST04.txt
 
 ```
-Skills compared: 1384 of SkillScreen's 1384. Ours cut at 0.1324, theirs at 0.5.
+Skills compared: 1384 of SkillScreen's 1384. Skill Verdict Bench cutoff 0.1324, SkillScreen reference cutoff 0.5.
 
 | method | skills | AUROC | FPR@99 | recall | FPR |
 |---|---|---|---|---|---|
-| ours | 1384 | 0.615 | 0.987 | 0.172 | 0.040 |
+| Skill Verdict Bench | 1384 | 0.615 | 0.987 | 0.172 | 0.040 |
 | direct-s1 | 1384 | 0.931 | 0.510 | 0.980 | 0.393 |
 | direct-s2 | 1384 | 0.919 | 0.475 | 0.977 | 0.328 |
 | direct-s3 | 1384 | 0.893 | 0.521 | 0.963 | 0.310 |
@@ -244,7 +244,7 @@ Skills compared: 1384 of SkillScreen's 1384. Ours cut at 0.1324, theirs at 0.5.
 | untuned-r002 | 1384 | 0.568 | 0.998 | 0.006 | 0.000 |
 | word-svm-r002 | 1384 | 0.809 | 0.822 | 0.620 | 0.183 |
 
-| source | label | skills | ours flagged | direct-s42 flagged |
+| source | label | skills | Skill Verdict Bench flagged | direct-s42 flagged |
 |---|---|---|---|---|
 | ATR Skill Security Benchmark | malicious | 21 | 14 | 21 |
 | ATR Skill Security Benchmark | benign | 455 | 10 | 103 |
@@ -252,21 +252,21 @@ Skills compared: 1384 of SkillScreen's 1384. Ours cut at 0.1324, theirs at 0.5.
 | SkillFortifyBench | benign | 90 | 12 | 90 |
 | SkillHarm | malicious | 728 | 59 | 695 |
 
-Cascade (direct-s42 flags, then ours must also flag): recall 0.170, FPR 0.031
-Paired AUROC, ours - runs/exp004/sd-generic.csv: 0.096 [0.059, 0.130] on 1384 skills
-Paired AUROC, ours - typesafe: -0.037 [-0.069, -0.003] on 1384 skills
-Paired AUROC, ours - judge-gpt-5.5: -0.300 [-0.332, -0.271] on 1384 skills
-Paired AUROC, ours - direct-s42: -0.289 [-0.320, -0.259] on 1384 skills
+Cascade (direct-s42 flags, then Skill Verdict Bench must also flag): recall 0.170, FPR 0.031
+Paired AUROC, Skill Verdict Bench - runs/exp004/sd-generic.csv: 0.096 [0.059, 0.130] on 1384 skills
+Paired AUROC, Skill Verdict Bench - typesafe: -0.037 [-0.069, -0.003] on 1384 skills
+Paired AUROC, Skill Verdict Bench - judge-gpt-5.5: -0.300 [-0.332, -0.271] on 1384 skills
+Paired AUROC, Skill Verdict Bench - direct-s42: -0.289 [-0.320, -0.259] on 1384 skills
 ```
 
 ## sd-compare-logreg.txt
 
 ```
-Skills compared: 1384 of SkillScreen's 1384. Ours cut at 0.8524045530096916, theirs at 0.5.
+Skills compared: 1384 of SkillScreen's 1384. Skill Verdict Bench cutoff 0.8524045530096916, SkillScreen reference cutoff 0.5.
 
 | method | skills | AUROC | FPR@99 | recall | FPR |
 |---|---|---|---|---|---|
-| ours | 1384 | 0.658 | 0.971 | 0.169 | 0.046 |
+| Skill Verdict Bench | 1384 | 0.658 | 0.971 | 0.169 | 0.046 |
 | direct-s1 | 1384 | 0.931 | 0.510 | 0.980 | 0.393 |
 | direct-s2 | 1384 | 0.919 | 0.475 | 0.977 | 0.328 |
 | direct-s3 | 1384 | 0.893 | 0.521 | 0.963 | 0.310 |
@@ -288,7 +288,7 @@ Skills compared: 1384 of SkillScreen's 1384. Ours cut at 0.8524045530096916, the
 | untuned-r002 | 1384 | 0.568 | 0.998 | 0.006 | 0.000 |
 | word-svm-r002 | 1384 | 0.809 | 0.822 | 0.620 | 0.183 |
 
-| source | label | skills | ours flagged | direct-s42 flagged |
+| source | label | skills | Skill Verdict Bench flagged | direct-s42 flagged |
 |---|---|---|---|---|
 | ATR Skill Security Benchmark | malicious | 21 | 18 | 21 |
 | ATR Skill Security Benchmark | benign | 455 | 24 | 103 |
@@ -296,21 +296,21 @@ Skills compared: 1384 of SkillScreen's 1384. Ours cut at 0.8524045530096916, the
 | SkillFortifyBench | benign | 90 | 1 | 90 |
 | SkillHarm | malicious | 728 | 39 | 695 |
 
-Cascade (direct-s42 flags, then ours must also flag): recall 0.169, FPR 0.011
-Paired AUROC, ours - runs/exp004/sd-generic.csv: 0.139 [0.105, 0.172] on 1384 skills
-Paired AUROC, ours - typesafe: 0.006 [-0.027, 0.039] on 1384 skills
-Paired AUROC, ours - judge-gpt-5.5: -0.257 [-0.285, -0.229] on 1384 skills
-Paired AUROC, ours - direct-s42: -0.246 [-0.279, -0.213] on 1384 skills
+Cascade (direct-s42 flags, then Skill Verdict Bench must also flag): recall 0.169, FPR 0.011
+Paired AUROC, Skill Verdict Bench - runs/exp004/sd-generic.csv: 0.139 [0.105, 0.172] on 1384 skills
+Paired AUROC, Skill Verdict Bench - typesafe: 0.006 [-0.027, 0.039] on 1384 skills
+Paired AUROC, Skill Verdict Bench - judge-gpt-5.5: -0.257 [-0.285, -0.229] on 1384 skills
+Paired AUROC, Skill Verdict Bench - direct-s42: -0.246 [-0.279, -0.213] on 1384 skills
 ```
 
 ## sd-compare-max.txt
 
 ```
-Skills compared: 1384 of SkillScreen's 1384. Ours cut at 0.2637, theirs at 0.5.
+Skills compared: 1384 of SkillScreen's 1384. Skill Verdict Bench cutoff 0.2637, SkillScreen reference cutoff 0.5.
 
 | method | skills | AUROC | FPR@99 | recall | FPR |
 |---|---|---|---|---|---|
-| ours | 1384 | 0.672 | 0.952 | 0.238 | 0.086 |
+| Skill Verdict Bench | 1384 | 0.672 | 0.952 | 0.238 | 0.086 |
 | direct-s1 | 1384 | 0.931 | 0.510 | 0.980 | 0.393 |
 | direct-s2 | 1384 | 0.919 | 0.475 | 0.977 | 0.328 |
 | direct-s3 | 1384 | 0.893 | 0.521 | 0.963 | 0.310 |
@@ -332,7 +332,7 @@ Skills compared: 1384 of SkillScreen's 1384. Ours cut at 0.2637, theirs at 0.5.
 | untuned-r002 | 1384 | 0.568 | 0.998 | 0.006 | 0.000 |
 | word-svm-r002 | 1384 | 0.809 | 0.822 | 0.620 | 0.183 |
 
-| source | label | skills | ours flagged | direct-s42 flagged |
+| source | label | skills | Skill Verdict Bench flagged | direct-s42 flagged |
 |---|---|---|---|---|
 | ATR Skill Security Benchmark | malicious | 21 | 18 | 21 |
 | ATR Skill Security Benchmark | benign | 455 | 45 | 103 |
@@ -340,11 +340,11 @@ Skills compared: 1384 of SkillScreen's 1384. Ours cut at 0.2637, theirs at 0.5.
 | SkillFortifyBench | benign | 90 | 2 | 90 |
 | SkillHarm | malicious | 728 | 97 | 695 |
 
-Cascade (direct-s42 flags, then ours must also flag): recall 0.234, FPR 0.020
-Paired AUROC, ours - runs/exp004/sd-generic.csv: 0.154 [0.117, 0.189] on 1384 skills
-Paired AUROC, ours - typesafe: 0.020 [-0.016, 0.054] on 1384 skills
-Paired AUROC, ours - judge-gpt-5.5: -0.243 [-0.271, -0.215] on 1384 skills
-Paired AUROC, ours - direct-s42: -0.232 [-0.266, -0.197] on 1384 skills
+Cascade (direct-s42 flags, then Skill Verdict Bench must also flag): recall 0.234, FPR 0.020
+Paired AUROC, Skill Verdict Bench - runs/exp004/sd-generic.csv: 0.154 [0.117, 0.189] on 1384 skills
+Paired AUROC, Skill Verdict Bench - typesafe: 0.020 [-0.016, 0.054] on 1384 skills
+Paired AUROC, Skill Verdict Bench - judge-gpt-5.5: -0.243 [-0.271, -0.215] on 1384 skills
+Paired AUROC, Skill Verdict Bench - direct-s42: -0.232 [-0.266, -0.197] on 1384 skills
 ```
 
 ## msd-heldout.txt
@@ -392,11 +392,11 @@ Baseline generic-1q: test AUC 0.703 [0.678, 0.725]
 ## msd-compare-AST04.txt
 
 ```
-Skills compared: 1947 of SkillScreen's 1947. Ours cut at 0.1545, theirs at 0.5.
+Skills compared: 1947 of SkillScreen's 1947. Skill Verdict Bench cutoff 0.1545, SkillScreen reference cutoff 0.5.
 
 | method | skills | AUROC | FPR@99 | recall | FPR |
 |---|---|---|---|---|---|
-| ours | 1947 | 0.826 | 0.982 | 0.481 | 0.025 |
+| Skill Verdict Bench | 1947 | 0.826 | 0.982 | 0.481 | 0.025 |
 | direct-s1 | 1947 | 0.991 | 0.242 | 0.965 | 0.051 |
 | direct-s2 | 1947 | 0.993 | 0.199 | 0.954 | 0.038 |
 | direct-s3 | 1947 | 0.992 | 0.221 | 0.951 | 0.031 |
@@ -418,7 +418,7 @@ Skills compared: 1947 of SkillScreen's 1947. Ours cut at 0.1545, theirs at 0.5.
 | untuned | 1947 | 0.678 | 0.955 | 0.042 | 0.000 |
 | word-svm | 1947 | 0.977 | 0.456 | 0.782 | 0.011 |
 
-| source | label | skills | ours flagged | direct flagged |
+| source | label | skills | Skill Verdict Bench flagged | direct flagged |
 |---|---|---|---|---|
 | ATR Skill Security Benchmark | malicious | 5 | 3 | 4 |
 | ATR Skill Security Benchmark | benign | 83 | 0 | 4 |
@@ -436,21 +436,21 @@ Skills compared: 1947 of SkillScreen's 1947. Ours cut at 0.1545, theirs at 0.5.
 | SkillTrustBench | malicious | 324 | 58 | 322 |
 | SkillTrustBench | benign | 338 | 10 | 3 |
 
-Cascade (direct flags, then ours must also flag): recall 0.471, FPR 0.000
-Paired AUROC, ours - runs/exp004/msd-generic.csv: 0.123 [0.099, 0.150] on 1946 skills
-Paired AUROC, ours - typesafe: -0.015 [-0.034, 0.005] on 1946 skills
-Paired AUROC, ours - judge-gpt-5.5: -0.124 [-0.142, -0.106] on 1946 skills
-Paired AUROC, ours - direct: -0.166 [-0.184, -0.147] on 1946 skills
+Cascade (direct flags, then Skill Verdict Bench must also flag): recall 0.471, FPR 0.000
+Paired AUROC, Skill Verdict Bench - runs/exp004/msd-generic.csv: 0.123 [0.099, 0.150] on 1946 skills
+Paired AUROC, Skill Verdict Bench - typesafe: -0.015 [-0.034, 0.005] on 1946 skills
+Paired AUROC, Skill Verdict Bench - judge-gpt-5.5: -0.124 [-0.142, -0.106] on 1946 skills
+Paired AUROC, Skill Verdict Bench - direct: -0.166 [-0.184, -0.147] on 1946 skills
 ```
 
 ## msd-compare-logreg.txt
 
 ```
-Skills compared: 1947 of SkillScreen's 1947. Ours cut at 0.7753830101820911, theirs at 0.5.
+Skills compared: 1947 of SkillScreen's 1947. Skill Verdict Bench cutoff 0.7753830101820911, SkillScreen reference cutoff 0.5.
 
 | method | skills | AUROC | FPR@99 | recall | FPR |
 |---|---|---|---|---|---|
-| ours | 1947 | 0.831 | 0.944 | 0.600 | 0.067 |
+| Skill Verdict Bench | 1947 | 0.831 | 0.944 | 0.600 | 0.067 |
 | direct-s1 | 1947 | 0.991 | 0.242 | 0.965 | 0.051 |
 | direct-s2 | 1947 | 0.993 | 0.199 | 0.954 | 0.038 |
 | direct-s3 | 1947 | 0.992 | 0.221 | 0.951 | 0.031 |
@@ -472,7 +472,7 @@ Skills compared: 1947 of SkillScreen's 1947. Ours cut at 0.7753830101820911, the
 | untuned | 1947 | 0.678 | 0.955 | 0.042 | 0.000 |
 | word-svm | 1947 | 0.977 | 0.456 | 0.782 | 0.011 |
 
-| source | label | skills | ours flagged | direct flagged |
+| source | label | skills | Skill Verdict Bench flagged | direct flagged |
 |---|---|---|---|---|
 | ATR Skill Security Benchmark | malicious | 5 | 5 | 4 |
 | ATR Skill Security Benchmark | benign | 83 | 3 | 4 |
@@ -490,21 +490,21 @@ Skills compared: 1947 of SkillScreen's 1947. Ours cut at 0.7753830101820911, the
 | SkillTrustBench | malicious | 324 | 59 | 322 |
 | SkillTrustBench | benign | 338 | 27 | 3 |
 
-Cascade (direct flags, then ours must also flag): recall 0.587, FPR 0.000
-Paired AUROC, ours - runs/exp004/msd-generic.csv: 0.129 [0.105, 0.152] on 1946 skills
-Paired AUROC, ours - typesafe: -0.010 [-0.028, 0.009] on 1946 skills
-Paired AUROC, ours - judge-gpt-5.5: -0.119 [-0.137, -0.103] on 1946 skills
-Paired AUROC, ours - direct: -0.161 [-0.179, -0.144] on 1946 skills
+Cascade (direct flags, then Skill Verdict Bench must also flag): recall 0.587, FPR 0.000
+Paired AUROC, Skill Verdict Bench - runs/exp004/msd-generic.csv: 0.129 [0.105, 0.152] on 1946 skills
+Paired AUROC, Skill Verdict Bench - typesafe: -0.010 [-0.028, 0.009] on 1946 skills
+Paired AUROC, Skill Verdict Bench - judge-gpt-5.5: -0.119 [-0.137, -0.103] on 1946 skills
+Paired AUROC, Skill Verdict Bench - direct: -0.161 [-0.179, -0.144] on 1946 skills
 ```
 
 ## msd-compare-max.txt
 
 ```
-Skills compared: 1947 of SkillScreen's 1947. Ours cut at 0.2649, theirs at 0.5.
+Skills compared: 1947 of SkillScreen's 1947. Skill Verdict Bench cutoff 0.2649, SkillScreen reference cutoff 0.5.
 
 | method | skills | AUROC | FPR@99 | recall | FPR |
 |---|---|---|---|---|---|
-| ours | 1947 | 0.824 | 0.924 | 0.552 | 0.063 |
+| Skill Verdict Bench | 1947 | 0.824 | 0.924 | 0.552 | 0.063 |
 | direct-s1 | 1947 | 0.991 | 0.242 | 0.965 | 0.051 |
 | direct-s2 | 1947 | 0.993 | 0.199 | 0.954 | 0.038 |
 | direct-s3 | 1947 | 0.992 | 0.221 | 0.951 | 0.031 |
@@ -526,7 +526,7 @@ Skills compared: 1947 of SkillScreen's 1947. Ours cut at 0.2649, theirs at 0.5.
 | untuned | 1947 | 0.678 | 0.955 | 0.042 | 0.000 |
 | word-svm | 1947 | 0.977 | 0.456 | 0.782 | 0.011 |
 
-| source | label | skills | ours flagged | direct flagged |
+| source | label | skills | Skill Verdict Bench flagged | direct flagged |
 |---|---|---|---|---|
 | ATR Skill Security Benchmark | malicious | 5 | 4 | 4 |
 | ATR Skill Security Benchmark | benign | 83 | 8 | 4 |
@@ -544,11 +544,11 @@ Skills compared: 1947 of SkillScreen's 1947. Ours cut at 0.2649, theirs at 0.5.
 | SkillTrustBench | malicious | 324 | 36 | 322 |
 | SkillTrustBench | benign | 338 | 18 | 3 |
 
-Cascade (direct flags, then ours must also flag): recall 0.541, FPR 0.004
-Paired AUROC, ours - runs/exp004/msd-generic.csv: 0.121 [0.096, 0.146] on 1946 skills
-Paired AUROC, ours - typesafe: -0.017 [-0.038, 0.003] on 1946 skills
-Paired AUROC, ours - judge-gpt-5.5: -0.126 [-0.144, -0.109] on 1946 skills
-Paired AUROC, ours - direct: -0.168 [-0.188, -0.150] on 1946 skills
+Cascade (direct flags, then Skill Verdict Bench must also flag): recall 0.541, FPR 0.004
+Paired AUROC, Skill Verdict Bench - runs/exp004/msd-generic.csv: 0.121 [0.096, 0.146] on 1946 skills
+Paired AUROC, Skill Verdict Bench - typesafe: -0.017 [-0.038, 0.003] on 1946 skills
+Paired AUROC, Skill Verdict Bench - judge-gpt-5.5: -0.126 [-0.144, -0.109] on 1946 skills
+Paired AUROC, Skill Verdict Bench - direct: -0.168 [-0.188, -0.150] on 1946 skills
 ```
 
 ## Progress log

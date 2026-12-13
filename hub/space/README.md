@@ -6,14 +6,30 @@ colorTo: blue
 sdk: static
 app_file: index.html
 short_description: Clef Flash decision model · One question versus five
+thumbnail: https://huggingface.co/spaces/snehal-vartak/skill-verdict-bench/resolve/main/cover.webp
+tags:
+- decision-models
+- agent-security
+- model-evaluation
+- benchmark
+- classification
 datasets:
+- ProtectSkills/MaliciousSkillBench
 - snehal-vartak/skill-verdict-bench-predictions
 ---
 # Skill Verdict Bench
 
-Can the Clef Flash decision model detect malicious agent skills? Switch between test sets on the overview, then open Experiment results to compare thresholds, inspect errors and download scores. All calculations use stored predictions in your browser. No model calls or API keys are required.
+I tested Cloudflare’s Clef Flash decision model on a security review task. Would five focused questions catch more malicious agent skills than one broad question?
 
-[Read the article](./article.md) · [Predictions and notebook](https://huggingface.co/datasets/snehal-vartak/skill-verdict-bench-predictions) · [Source and experiment logs](https://github.com/snehalvartak/skill-verdict-bench)
+On the structurally disjoint test set, the five-question classifier caught **60 in 100** malicious skills versus **37 in 100** for one question. False alarms rose from **3.8% to 6.7%** of benign skills. Both methods used cutoffs selected on validation data. The advantage was smaller on the source-disjoint test set.
+
+**Try the [alert simulator](https://snehal-vartak-skill-verdict-bench.static.hf.space/results.html?p=msd#prevalence)** at 1% malicious skills. How many false alarms would your team review for each real threat? Switch test sets to see how the answer changes. The dashboard uses stored predictions in your browser without API keys or live model calls.
+
+## Explore the research
+
+- [Read the experiment walkthrough](https://snehal-vartak-skill-verdict-bench.static.hf.space/article.html) by Snehal Vartak.
+- [Download predictions](https://huggingface.co/datasets/snehal-vartak/skill-verdict-bench-predictions) or [download the reproduction notebook](https://huggingface.co/datasets/snehal-vartak/skill-verdict-bench-predictions/resolve/main/reproduce.ipynb?download=true).
+- [Inspect the code and experiment logs](https://github.com/snehalvartak/skill-verdict-bench).
 
 The project code is MIT licensed. The external comparison scores come from [SkillScreen](https://github.com/JerroldH/SkillScreen#license).
 

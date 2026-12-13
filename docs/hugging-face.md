@@ -1,10 +1,12 @@
-# Do five questions catch more malicious AI skills? One dataset source changed the answer
+# Can a decision model spot a malicious skill? Testing Clef Flash with one question versus five
 
-I asked the same model to screen AI agent skills in two ways. First, ask one broad question about malicious intent. Then, ask five specific security questions and combine the scores.
+I tested Clef Flash, a decision model that returns scores for predefined answers. Given the same agent skill, would it do better at judging malicious intent directly or answering five narrower security questions? I compared the single score with a learned combination of the five. The findings apply to this model and these tests.
 
 The five-question approach ranked harmful skills higher than the single question did on two benchmark tests. The gains looked remarkably similar. Then I removed one source of examples from each test.
 
 **On one test, the advantage fell from 0.139 to 0.008 AUROC. On the other, it barely moved.**
+
+[Try the Hugging Face Space](https://huggingface.co/spaces/snehal-vartak/skill-verdict-bench) · [Download the predictions](https://huggingface.co/datasets/snehal-vartak/skill-verdict-bench-predictions) · [Open the notebook](https://huggingface.co/datasets/snehal-vartak/skill-verdict-bench-predictions/blob/main/reproduce.ipynb)
 
 [Explore the interactive results](https://snehalvartak.github.io/skill-verdict-bench/results.html#skillharm) · [Read the experiment log](https://github.com/snehalvartak/skill-verdict-bench/blob/cee9bef12079a234b2a9d832bdbf2ec9539114af/docs/experiments/005-full-method-set.md)
 

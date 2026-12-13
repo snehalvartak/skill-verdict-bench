@@ -1,3 +1,4 @@
+import {setupAnalysis, explain} from './analysis.js';
 import {S, writeURL, sl2v} from './state.js';
 import {createStats} from './stats.js';
 
@@ -24,7 +25,7 @@ jump.onchange = () => {
 };
 rail.after(jump);
 
-Promise.all([fetch("data.json").then(r=>r.json()),fetch("questions.json").then(r=>r.json())]).then(([RAW,Q])=>{
+Promise.all([fetch("data.json").then(r=>r.json()),fetch("questions.json?v=composition").then(r=>r.json())]).then(([RAW,Q])=>{
 const QT=Object.fromEntries(Q.sets.ast10.map(c=>[c.id,c.text])),QY=Object.fromEntries(Q.sets.ast10.map(c=>[c.id,c.yes]));QT.generic=Q.sets["generic-1q"][0].text;QY.generic=Q.sets["generic-1q"][0].yes;
 const K4=["AST01","AST02","AST03","AST04","AST05","generic"];
 
@@ -36,6 +37,7 @@ const SERIES=[['logreg','--c1',0],['max','--c2',0],['ast10','--c6',0],['generic'
 const $=id=>document.getElementById(id), f3=x=>x==null?'–':x.toFixed(3), pc=x=>x==null||isNaN(x)?'–':(100*x).toFixed(1)+'%';
 const P=()=>D[S.p], SK=()=>P().sk, v=(s,k)=>s[KI[k]];
 const {auroc, roc, tprAt, thr, stats, source} = createStats(P, SK, v, CHECKS);
+const analysis = setupAnalysis({S,writeURL,K,NAME,SK,v,stats,source,roc,pc,f3,composition:Q.composition});
 const NS='http://www.w3.org/2000/svg';
 function svgEl(w,h,label){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.setAttribute('role','img');s.setAttribute('aria-label',label);return s}
 
@@ -82,10 +84,11 @@ function rocChart(){
   for(const t of [0,.25,.5,.75,1])o+=`<line x1="${L}" x2="${L+W}" y1="${Y(t)}" y2="${Y(t)}" class="grid"/><text x="${L-6}" y="${Y(t)+4}" text-anchor="end">${t.toFixed(2)}</text>`;
   for(const e of [-3,-2,-1,0]){const x=L+(e+3)/3*W;o+=`<line x1="${x}" x2="${x}" y1="${T0}" y2="${T0+Hh}" class="grid"/><text x="${x}" y="${h-20}" text-anchor="middle">${10**e}</text>`}
   o+=`<rect x="${X(.001)}" y="${T0}" width="${X(.05)-X(.001)}" height="${Hh}" class="band"/><text x="${(X(.001)+X(.05))/2}" y="${T0+12}" text-anchor="middle" class="lbl">FPR ≤ 5%</text><text x="${L+W/2}" y="${h-4}" text-anchor="middle" class="lbl">False positive rate (log scale)</text>`;
+  let dots="";
   const shown=SERIES.filter(s=>!S.hid.has(s[0]));
   for(const [k,c,d] of shown){let p='';roc(k).forEach(([f,t],i)=>{p+=(i?'L':'M')+X(f).toFixed(1)+','+Y(t).toFixed(1)});o+=`<path d="${p}" fill="none" stroke="var(${c})" stroke-width="2"${d?' stroke-dasharray="6 4"':''}/>`;
-    const st=stats(k);o+=`<circle cx="${X(st.fpr)}" cy="${Y(st.tpr)}" r="5" fill="var(${c})" stroke="var(--surface)" stroke-width="2"><title>${NAME[k]} at the current threshold: recall ${pc(st.tpr)}, FPR ${pc(st.fpr)}</title></circle>`}
-  o+=`<line id="rx" y1="${T0}" y2="${T0+Hh}" stroke="var(--ink3)" visibility="hidden"/><rect id="rh" x="${L}" y="${T0}" width="${W}" height="${Hh}" fill="transparent"/>`;
+    const st=stats(k);dots+=`<circle cx="${X(st.fpr)}" cy="${Y(st.tpr)}" r="5" style="fill:var(${d?'--surface':c});stroke:var(${d?c:'--surface'});stroke-width:2"><title>${NAME[k]} at the current threshold: recall ${pc(st.tpr)}, FPR ${pc(st.fpr)}</title></circle>`}
+  o+=`<line id="rx" y1="${T0}" y2="${T0+Hh}" stroke="var(--ink3)" visibility="hidden"/><rect id="rh" x="${L}" y="${T0}" width="${W}" height="${Hh}" fill="transparent"/>${dots}`;
   svg.innerHTML=o;$('roc').replaceChildren(svg);
   const rx=svg.querySelector('#rx'),rd=$('roc-read');
   const show=fx=>{S.roc=fx;if(fx==null){rx.setAttribute('visibility','hidden');return}
@@ -105,7 +108,7 @@ function forest(){
   svg.innerHTML=o;$('forest').replaceChildren(svg)}
 function ops(){
   let o='<table class="ops"><thead><tr><th>Method</th><th>Threshold</th><th>Threshold source</th><th>Scored</th><th>Unscored</th><th>Recall</th><th>False positive rate</th><th>Precision</th><th>Flagged</th></tr></thead><tbody>';
-  for(const k of K){const t=thr(k),s=stats(k);o+=`<tr><td>${NAME[k]}</td><td>${t.toFixed(5)}</td><td>${source(k)}</td><td>${SK().length-s.un}</td><td>${s.un}</td><td>${pc(s.tpr)}</td><td>${pc(s.fpr)}</td><td>${pc(s.prec)}</td><td>${s.tp+s.fp}</td></tr>`}
+  for(const k of K){const t=thr(k),s=stats(k);o+=`<tr><td>${explain(NAME[k])}</td><td>${t.toFixed(5)}</td><td>${source(k)}</td><td>${SK().length-s.un}</td><td>${s.un}</td><td>${pc(s.tpr)}</td><td>${pc(s.fpr)}</td><td>${pc(s.prec)}</td><td>${s.tp+s.fp}</td></tr>`}
   $('ops').innerHTML=o+'</tbody></table>'}
 /* ---------- heat ---------- */
 function heat(){
@@ -227,8 +230,8 @@ function syncSeg(){for(const b of document.querySelectorAll('button[data-p]'))b.
 function setP(p){S.p=p;S.filt=null;S.brush=null;S.pin=[];S.shown=12;syncSeg();all()}
 try{new IntersectionObserver(e=>document.querySelector('.bar').classList.toggle('stuck',!e[0].isIntersecting)).observe($('hero'))}catch(_){document.querySelector('.bar').classList.add('stuck')}
 /* ---------- wiring ---------- */
-function all(){hero();paired();meth();noharm();shStrip();bar();minis();rocChart();forest();ops();heat();explorer();dumb();writeURL()}
-function light(){shStrip();bar();minis();rocChart();ops();heat();const sv=$('scatter').firstChild;sv&&sv.moveThr?sv.moveThr():scatter();compare();writeURL()}   // threshold changes: figures that read it
+function all(){analysis.draw();hero();paired();meth();noharm();shStrip();bar();minis();rocChart();forest();ops();heat();explorer();dumb();writeURL()}
+function light(){analysis.simulate();shStrip();bar();minis();rocChart();ops();heat();const sv=$('scatter').firstChild;sv&&sv.moveThr?sv.moveThr():scatter();compare();writeURL()}   // threshold changes: figures that read it
 for(const b of $('seg-p').querySelectorAll('button'))b.onclick=()=>setP(b.dataset.p);
 for(const b of $('seg-m').querySelectorAll('button'))b.onclick=()=>{S.m=b.dataset.m;syncSeg();light()};
 $('rule').onchange=e=>{S.rule=e.target.value;light()};

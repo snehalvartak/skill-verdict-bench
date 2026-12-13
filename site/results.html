@@ -10,13 +10,14 @@
   <nav><a href="./">Overview</a> <a aria-current="page" href="results.html">Experiment results</a></nav>
 </header>
 <div class="wrap">
-<nav class="rail" aria-label="Sections"><b>On this page</b><a href="#hero">Key findings</a><a href="#results">Performance</a><a href="#transfer">Threshold transfer</a><a href="#instruments">Questions</a><a href="#lineage">Experiments</a><a href="#failures">Where it fails</a><a href="#skillharm">SkillHarm</a><a href="#explorer">Skill explorer</a><a href="#method">Reproduce</a></nav>
+<nav class="rail" aria-label="Sections"><b>On this page</b><a href="#hero">Key findings</a><a href="#results">Performance</a><a href="#prevalence">Alert simulator</a><a href="#reliability">Calibration</a><a href="#transfer">Threshold transfer</a><a href="#instruments">Questions</a><a href="#lineage">Experiments</a><a href="#design">Class mix</a><a href="#failures">Where it fails</a><a href="#skillharm">SkillHarm</a><a href="#explorer">Skill explorer</a><a href="#method">Reproduce</a><a href="#glossary">Glossary</a></nav>
 <main>
 <header>
 <span class="tag">Decision models &nbsp; / &nbsp; Experiments 001–005</span>
 <h1>Does Clef Flash catch more malicious skills with five questions?</h1>
 <div class="fig hero" id="hero"></div></header>
 
+<a class="sub" href="#glossary">Look up a term in the glossary ↓</a>
 <div class="bar" role="group" aria-label="Global controls">
  <div id="bar-p"><span class="lb">Test set</span><div class="seg" id="seg-p"><button type="button" data-p="sd" aria-pressed="true">Source-disjoint</button><button type="button" data-p="msd" aria-pressed="false">Structurally disjoint</button></div></div>
  <div><span class="lb">Threshold</span><div class="seg" id="seg-m"><button type="button" data-m="val" aria-pressed="true">Validation & defaults</button><button type="button" data-m="fpr" aria-pressed="false">Test FPR target</button></div></div>
@@ -44,7 +45,36 @@
 <div class="fig"><h3>AUROC with 95% intervals</h3><div id="forest"></div><div class="guide"><ul><li>Filled dot: this experiment's model, with interval.</li><li>Hollow dot: SkillScreen's published models, scored by their authors, so descriptive only.</li></ul></div></div></div>
 <div class="fig scroll" style="margin-top:14px"><h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>Operating point <span class="explo" id="ops-flag" hidden>exploratory</span></span><button type="button" class="ghost" id="csv-ops">Download CSV</button></h3><p class="why"><b>Why interactive</b>Reads the same threshold as every other figure, so the numbers in this table are the ones behind the dots, panels and heat map.</p><div id="ops"></div></div><div class="fig scroll" style="margin-top:14px"><h3>Paired difference from the generic question</h3><p class="why"><b>Why it is here</b>Both methods are scored on the same skills, so the interval is on the difference itself, not on two overlapping intervals.</p><div id="paired"></div></div></section>
 
-<section id="transfer"><h2>Does the validation threshold transfer?</h2><p class="sub">Each threshold was chosen to give 5% false positives on validation. This is the rate it produced on the test sources, with 95% intervals. It follows the test-set switch and is fixed by the pre-registration.</p><p class="interp"><b>How to read it.</b> If the interval around a dot excludes the 5% line, the threshold chosen on validation did not transfer to the test sources.</p>
+<section id="prevalence">
+<h2>How many alerts would be useful?</h2>
+<p class="sub">Imagine screening a collection where harmful skills are rare. Change the malicious share (prevalence) to estimate the review workload. These projections assume test recall and false positive rates carry over.</p>
+<div class="fig">
+<div class="scenario">
+<label>Scoring method<select id="approach"></select></label>
+<label>Malicious share<select id="prior"><option value="observed">Observed · scored rows</option><option value="0.5">50%</option><option value="0.1">10%</option><option value="0.01" selected>1%</option><option value="0.001">0.1%</option></select></label>
+<label>Skills screened<select id="size"><option>1000</option><option selected>10000</option><option>100000</option></select></label>
+</div>
+<div id="projection" aria-live="polite"></div>
+<p class="note">Counts are rounded. Precision uses unrounded rates. The operating-point table above always shows observed test precision. The global test and threshold controls determine the measured rates.</p>
+</div>
+<div class="two">
+<div class="fig"><h3>Precision against recall</h3>
+<p class="sub">Higher means more useful alerts at the same recall. The dot marks the selected cutoff. The dashed line shows the malicious share.</p>
+<div id="pr-plot"></div><div id="pr-read"></div></div>
+<div class="fig scroll"><h3>Compare scoring methods</h3><div id="ap"></div>
+<p class="note">Average precision (AP) weights precision by the recall gained at each distinct cutoff. Observed mode uses each method’s scored rows. At low prevalence, even small errors in the measured false positive rate can strongly affect precision.</p></div>
+</div></section>
+<section id="reliability"><h2>Can you read a score as a probability?</h2>
+<p class="sub">For a calibrated score near 0.8, about 80% of skills in that group should be malicious. This check uses the observed test labels, independent of the simulator.</p>
+<div class="fig">
+<label>Score to inspect <select id="inspect"></select></label>
+<p class="note" id="meaning"></p>
+<div class="two"><div id="reliability-plot"></div><div id="bins"></div></div>
+<div id="brier" class="scroll"></div>
+<p class="note">Brier score is the mean squared error against the binary label. Lower is better. The reference always predicts the malicious share among the same scored test rows. This is a descriptive reference, unavailable before seeing the labels. Brier score also reflects how well the scores separate the classes.</p></div></section>
+
+<section id="transfer"><h2>Does the validation threshold transfer?</h2><p class="sub">The chart uses cutoffs selected for at most 5% false positives on validation. This is the rate it produced on the test sources, with 95% intervals. It follows the test-set switch and is fixed by the pre-registration.</p><p class="interp"><b>How to read it.</b> If the interval around a dot excludes the 5% line, the threshold chosen on validation did not transfer to the test sources.</p>
+<p class="note"><b>Choosing a rule.</b> Use FPR ≤ 5% to limit the fraction of benign skills flagged on validation, or TPR ≥ 95% to prioritize catching malicious skills there. Neither target is guaranteed on new data. Youden’s J maximizes recall minus false positive rate, weighting the two rates equally regardless of class size. It does not optimize the cost of individual mistakes.</p>
 <div class="fig"><div style="max-width:640px" id="dumb"></div></div></section>
 
 <section id="instruments"><h2>How each question behaves</h2><p class="sub">Score distributions for malicious and benign skills. The dashed line is the current threshold: orange to its left is a missed malicious skill, blue to its right is a false alarm.</p><p class="interp"><b>How to read it.</b> Orange mass left of the dashed line is malicious skills the question misses at this threshold; blue mass to its right is false alarms.</p>
@@ -52,7 +82,7 @@
 <div class="key"><span><i style="background:var(--mal)"></i>Malicious</span><span><i style="background:var(--ben)"></i>Benign</span><span>x: score, log scale · y: share of class · hover or touch a panel for bin counts</span></div>
 <div class="mini-grid" id="minis"></div></div></section>
 
-<section id="lineage"><h2>Experiments it: five experiments</h2><p class="sub">Each experiment exists because the previous one left a question open.</p><div class="tlc"><div><b class="n">001</b><h3>Do per-risk questions beat one generic question?</h3><p class="d">200 skills, random split</p><p><b>0.80</b> AUC for the five questions against <b>0.63</b> for the generic one</p></div><div><b class="n">002</b><h3>Is it the content, the max of five, or batching?</h3><p class="d">Same 200 skills</p><p>AST10 content <b>+0.12</b> over generic paraphrases; max-of-five <b>+0.045</b>; batching no change</p></div><div><b class="n">003</b><h3>Do those hold when the threshold is chosen on separate data?</h3><p class="d">200 train · 200 val · 200 test</p><p>Logistic regression <b>+0.057</b> over the max; AST04 alone <b>+0.076</b> over the max</p></div><div><b class="n">004</b><h3>Do they hold on sources never seen in training?</h3><p class="d">1,384 source-disjoint · 1,947 structurally disjoint</p><p>Logreg minus generic <b>+0.139</b> [0.105, 0.172] and <b>+0.129</b> [0.105, 0.152]</p></div><div><b class="n">005</b><h3>Does 004 reproduce, and is five separate calls better than the same five questions in one?</h3><p class="d">Same test skills as 004</p><p>Scores identical to 004 (Spearman 1.000, largest difference 0). Five calls: AUROC <b>0.672</b>; one call: <b>0.656</b></p></div></div></section>
+<section id="lineage"><h2>Five experiments</h2><p class="sub">Each experiment exists because the previous one left a question open.</p><div class="tlc"><div><b class="n">001</b><h3>Do per-risk questions beat one generic question?</h3><p class="d">200 skills, random split</p><p><b>0.80</b> AUC for the five questions against <b>0.63</b> for the generic one</p></div><div><b class="n">002</b><h3>Is it the content, the max of five, or batching?</h3><p class="d">Same 200 skills</p><p>AST10 content <b>+0.12</b> over generic paraphrases; max-of-five <b>+0.045</b>; batching no change</p></div><div><b class="n">003</b><h3>Do those hold when the threshold is chosen on separate data?</h3><p class="d">200 train · 200 val · 200 test</p><p>Logistic regression <b>+0.057</b> over the max; AST04 alone <b>+0.076</b> over the max</p></div><div><b class="n">004</b><h3>Do they hold on sources never seen in training?</h3><p class="d">1,384 source-disjoint · 1,947 structurally disjoint</p><p>Logreg minus generic <b>+0.139</b> [0.105, 0.172] and <b>+0.129</b> [0.105, 0.152]</p></div><div><b class="n">005</b><h3>Does 004 reproduce, and is five separate calls better than the same five questions in one?</h3><p class="d">Same test skills as 004</p><p>Scores identical to 004 (Spearman 1.000, largest difference 0). Five calls: AUROC <b>0.672</b>; one call: <b>0.656</b></p></div></div></section>
 
 <section id="design"><h2>Design of the held-out tests</h2><p class="sub">What was fitted on which data, and what was only measured.</p>
 <div class="fig"><div class="flow">
@@ -62,7 +92,8 @@
 <div class="fit"><b>Threshold</b>Youden · TPR ≥ 95% · FPR ≤ 5%<span>chosen on 400 validation skills</span></div>
 <div><b>Test</b>Scored once, nothing re-tuned<span id="n-test"></span></div></div>
 <div class="key" style="margin-top:14px"><span><i style="background:var(--c1)"></i>Fit (train)</span><span><i style="background:var(--c2)"></i>Choose threshold (validation)</span><span><i style="background:var(--ink3)"></i>Measure (test)</span></div>
-<div class="split" id="split"></div></div></section>
+<div class="split" id="split"></div>
+<h3>Class mix by stage</h3><p class="sub">Each skill counts once per stage. Orange shows malicious skills and blue shows benign skills. A different mix at test time can change precision even when recall and false positive rate stay fixed.</p><div id="composition"></div></div></section>
 
 <section id="failures"><h2>Where it fails</h2><p class="sub">Share of skills flagged, by source and label, at the current threshold. Green outline: behaving (at least 70% of malicious flagged, or at most 30% of benign). Orange: not.</p><p class="interp"><b>How to read it.</b> Orange cells are where the detector is failing at the current threshold. The SkillHarm row is explained in the case study below.</p>
 <div class="fig scroll"><p class="why"><b>Why interactive</b>A pattern here is a claim about specific skills. Clicking a cell takes you to them in the explorer below.</p><div id="heat"></div></div></section>
@@ -90,4 +121,5 @@
 <pre class="cmd">git clone https://github.com/snehalvartak/skill-verdict-bench &amp;&amp; cd skill-verdict-bench
 export OPENROUTER_API_KEY=...   # never written to a file
 bash scripts/exp005_overnight.sh   # about $2.40; results in runs/exp005/summary.md</pre></div></section>
+<section id="glossary"><h2>Glossary</h2><div class="fig"><label>Find a term <input id="term" type="search" placeholder="Try precision"></label><dl id="definitions"></dl></div></section>
 </main></div><script type="module" src="dashboard.js"></script>

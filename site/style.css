@@ -154,3 +154,29 @@ table.ops tbody tr:hover,table.list tbody tr:hover,.ghost:hover {background:var(
   .definition {font-size:13px}
   section {margin-top:36px}
 }
+
+.scenario,.forecast {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.scenario label,#reliability label,#glossary label {font-size:14px;font-weight:600}
+.scenario select,#inspect,#term {width:100%;display:block;padding:10px;margin-top:5px}
+#inspect,#term {max-width:340px}
+#term {background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:8px;font:inherit}
+.forecast {grid-template-columns:repeat(4,1fr);background:#10383c;color:#e5f8ee;border-radius:14px;padding:20px;margin:18px 0;font-size:14px}
+.forecast strong {display:block;font:36px Georgia,serif;color:#9eebbf}
+.forecast div:nth-child(2) strong,.forecast div:nth-child(3) strong {color:#ffbc88}
+#bins {min-width:0;overflow:auto}
+table.ops.compact {min-width:0;font-size:12px}
+table.ops.compact :is(td,th) {padding:7px 4px}
+.chosen {background:var(--band);font-weight:bold}
+#composition {display:grid;gap:12px;margin-top:14px;font-size:14px}
+#composition b {text-transform:capitalize}
+.mix {background:var(--ben);border-radius:6px;overflow:hidden;margin-top:5px}
+.mix span {display:block;height:12px;background:var(--mal)}
+#definitions dt {font-weight:bold;margin-top:14px}
+#definitions dd {margin:2px 0;color:var(--ink2)}
+@media(min-width:901px){.rail{max-height:calc(100vh - 40px);overflow:auto}}
+@media(max-width:680px){
+  .scenario {grid-template-columns:1fr}
+  .forecast {grid-template-columns:1fr 1fr;padding:14px;font-size:13px}
+  .forecast strong {font-size:30px}
+}
+abbr[title] {cursor:help;text-underline-offset:3px}

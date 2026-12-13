@@ -93,12 +93,28 @@ def questions():
     ]
     return {"sets": sets, "experiments": exps}
 
+def composition(res, protocol):
+    """Count a benchmark ID once even when multiple methods scored it."""
+    counts = {}
+    for part in ("train", "validation", "test"):
+        labels = {}
+        path = res / f"{protocol}-{part}" / "predictions.jsonl"
+        for line in path.read_text().splitlines():
+            row = json.loads(line)
+            key, label = row["benchmark_id"], row["label"]
+            if label not in (0, 1) or labels.setdefault(key, label) != label:
+                raise ValueError(f"Invalid or conflicting label for {key} in {path}")
+        counts[part] = dict(malicious=sum(labels.values()), total=len(labels))
+    return counts
+
+
 def main():
     a = argparse.ArgumentParser()
     a.add_argument("--results", default="results/exp005")
     a.add_argument("--skillscreen", default="../SkillScreen")
     a.add_argument("--out", default="site/data.json")
     a.add_argument("--add-no-harm", action="store_true", help="only add the without-SkillHarm intervals to an existing --out file")
+    a.add_argument("--composition-only", action="store_true", help="refresh class counts in questions.json")
     a = a.parse_args()
     if a.add_no_harm:
         out = pathlib.Path(a.out)
@@ -108,6 +124,11 @@ def main():
         out.write_text(json.dumps(data, separators=(",", ":")))
         return print(out, {p: v["no_harm"] and v["no_harm"]["n"] for p, v in data["protocols"].items()})
     res, ss = pathlib.Path(a.results), pathlib.Path(a.skillscreen)
+    metadata = pathlib.Path(a.out).with_name("questions.json")
+    q = json.loads(metadata.read_text()) if a.composition_only else questions()
+    q["composition"] = {p: composition(res, p) for p in SPLIT}
+    if a.composition_only:
+        return metadata.write_text(json.dumps(q, indent=1))
     old = res.with_name("exp004")
     src = sources(ss)
     served = (res / "backend.txt").read_text().split()
@@ -115,7 +136,7 @@ def main():
     out = pathlib.Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(data, separators=(",", ":")))
-    out.with_name("questions.json").write_text(json.dumps(questions(), indent=1))
+    out.with_name("questions.json").write_text(json.dumps(q, indent=1))
     print(out, f"{out.stat().st_size / 1024:.0f} KB", {p: len(v["skills"]) for p, v in data["protocols"].items()})
 
 if __name__ == "__main__":

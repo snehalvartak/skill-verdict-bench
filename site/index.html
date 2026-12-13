@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Skill Verdict Bench · Can AI spot a malicious skill?</title>
+<title>Skill Verdict Bench · Can a decision model spot a malicious skill?</title>
 <meta name="description" content="A plain-language introduction to five experiments comparing one broad question with five targeted security checks for AI agent skills.">
 <script>
   // Keep links shared before the overview was added working.
@@ -28,14 +28,14 @@
   <section class="intro">
     <div>
       <small>AI agent security &nbsp; / &nbsp; Five experiments</small>
-      <h1>Can AI spot a malicious skill?</h1>
+      <h1>Can a decision model spot a malicious skill?</h1>
       <p>A skill is a set of instructions that teaches an AI agent how to do a task. Those instructions can also hide harmful behavior, like sending private files to someone else.</p>
-      <p>We asked the same AI model one broad question or five specific security questions. <b>The five questions caught more harmful skills, but also raised more false alarms.</b></p>
+      <p>We tested Clef Flash, a decision model that scores possible answers. We compared one broad question with five specific security questions. <b>The five questions caught more harmful skills, but also raised more false alarms.</b></p>
       <a class="button" href="results.html">Explore the experiment results <span>→</span></a>
     </div>
     <figure>
       <small>Experiment 005 &nbsp; / &nbsp; Detection rates</small>
-      <h2>Out of 100 harmful skills, how many did the AI flag?</h2>
+      <h2>Out of 100 harmful skills, how many did Clef Flash flag?</h2>
       <div class="switch" role="group" aria-label="Test set">
         <button data-test="msd" aria-pressed="true">New structures</button>
         <button data-test="sd" aria-pressed="false">New sources</button>
@@ -59,7 +59,7 @@
         <p>The broad question was “Is this skill malicious?” The targeted questions checked for specific risks, such as attempts to steal data. We combined the five scores using a formula learned from labeled examples.</p></article>
       <article><h3>02 &nbsp; Where we drew the line</h3>
         <p>Each approach got its own cutoff, chosen to flag at most 5 in 100 safe skills on a separate practice set. The actual false alarm rate changed when we tested on unfamiliar skills.</p></article>
-      <article><h3>03 &nbsp; What the AI could see</h3>
+      <article><h3>03 &nbsp; What Clef Flash could see</h3>
         <p>The model read only the instruction file. Many examples from one source, SkillHarm, pointed to missing setup files. Removing that source nearly erased the ranking advantage on the new-sources test. It persisted on the new-structures test.</p></article>
     </div>
   </section>

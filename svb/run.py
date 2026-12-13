@@ -1,4 +1,4 @@
-import argparse, json, os, pathlib, time
+import argparse, json, math, os, pathlib, time
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from svb import systemone
 from svb.checks import MAX_CHARS, THRESHOLD, prompt_hashes
@@ -16,6 +16,7 @@ def _read_done(pred):
         except ValueError:
             break  # ponytail: only the last line can be torn by a kill; stop at the first bad one
         if r["flag"] is None:
+            _extra_usage(pred.parent, "retry", r.get("usage"))
             continue  # unparseable rows are retried, not kept
         good.append(line)
         done.add((r["benchmark_id"], current_name(r["method"])))
@@ -41,11 +42,38 @@ def _read_ids(path):
         raise ValueError(f"{path} lists no skill ids")
     return ids
 
-def _spent(pred):
-    """Hosted cost already logged in a run's predictions, so a --max-cost cap holds across resumes."""
-    if not pred.exists():
-        return 0.0
-    return sum((json.loads(l).get("usage") or {}).get("cost", 0.0) for l in pred.read_text().splitlines() if l.strip())
+def _extra_usage(out, reason, usage):
+    """Keep charges that won't appear in the final predictions."""
+    if usage:
+        with (out / "extra-usage.jsonl").open("a") as f:
+            print(json.dumps({"reason": reason, "usage": usage}), file=f)
+
+
+def _spent(out):
+    costs = []
+    for name in ("predictions.jsonl", "extra-usage.jsonl"):
+        path = out / name
+        if not path.exists():
+            continue
+        for line in path.read_text().splitlines():
+            try:
+                row = json.loads(line)
+            except json.JSONDecodeError:
+                if name == "predictions.jsonl":
+                    break  # same torn tail as _read_done
+                raise
+            costs.append((row.get("usage") or {}).get("cost", 0.0))
+    return math.fsum(costs)
+
+
+def _check_budget(spent, limit):
+    if limit is None:
+        return
+    if not math.isfinite(limit) or limit < 0:
+        raise ValueError("--max-cost must be finite and nonnegative")
+    if spent >= limit:
+        raise RuntimeError(f"hosted spend ${spent:.4f} reached --max-cost ${limit}; raise it and --resume")
+
 
 def _score(m, text):
     v = METHODS[m](text)
@@ -57,6 +85,11 @@ def run(n=200, split="random", part="test", seed=0, methods=None, out_root="runs
     `backend`/`model`: ollama (local clef-flash) or openrouter with a hosted decision model id.
     `provider`: OpenRouter provider every hosted call must go to (no fallbacks); recorded, so resume cannot mix providers.
     `workers`: concurrent skills (useful for hosted models). `max_cost`: stop once logged hosted spend reaches it."""
+    # Check before even the hosted version probe. Costs arrive after a
+    # response, so allow only one skill/method job in flight under a cap.
+    _check_budget(_spent(pathlib.Path(resume)) if resume and max_cost is not None else 0, max_cost)
+    if max_cost is not None:
+        workers = 1
     methods = methods or DEFAULT_METHODS
     systemone.configure(backend, model, state_format, provider)
     df = load(split, part) if df is None else df
@@ -68,6 +101,7 @@ def run(n=200, split="random", part="test", seed=0, methods=None, out_root="runs
         df = df[df.benchmark_id.isin(want)]
     skip = {i for d in exclude for i in json.loads((pathlib.Path(d) / "config.json").read_text())["sample_ids"]}
     df = sample(df[~df.benchmark_id.isin(skip)], n, seed)
+    systemone.take_usage()  # isolate the version probe
     cfg = {"model": "clef-flash", "model_digest": model_digest(), "prompt_hashes": prompt_hashes(),
            "threshold": THRESHOLD, "seed": seed, "split": split, "part": part, "n": n, "max_chars": MAX_CHARS,
            "methods": methods, "sample_ids": list(df.benchmark_id)}
@@ -79,15 +113,19 @@ def run(n=200, split="random", part="test", seed=0, methods=None, out_root="runs
         cfg["provider"] = provider
     if resume:
         out = pathlib.Path(resume)
+        _extra_usage(out, "probe", systemone.take_usage())
         _check_resume(json.loads((out / "config.json").read_text()), cfg)
         done = _read_done(out / "predictions.jsonl")
     else:
         out = pathlib.Path(out) if out else pathlib.Path(out_root) / time.strftime("%Y%m%d-%H%M%S")
         out.mkdir(parents=True)  # an existing dir is refused: resume it instead
         (out / "config.json").write_text(json.dumps(cfg, indent=2))
+        _extra_usage(out, "probe", systemone.take_usage())
+        (out / "predictions.jsonl").touch()
         done = set()
     todo = [(r, m) for _, r in df.iterrows() for m in methods if (r.benchmark_id, m) not in done]
-    failed, spent = 0, _spent(out / "predictions.jsonl")
+    failed, spent = 0, _spent(out)
+    _check_budget(spent, max_cost)
     with open(out / "predictions.jsonl", "a") as f, ThreadPoolExecutor(max(1, workers)) as pool:
         # ponytail: at most `workers` jobs in flight; rows are written as they finish, and resume keys on (id, method)
         jobs, live = iter(todo), {}
@@ -115,10 +153,7 @@ def run(n=200, split="random", part="test", seed=0, methods=None, out_root="runs
                     for x in live:
                         x.cancel()
                     raise RuntimeError(f"{failed} model calls failed in a row; fix the model, then --resume {out}")
-                if max_cost is not None and spent >= max_cost:
-                    for x in live:
-                        x.cancel()
-                    raise RuntimeError(f"hosted spend ${spent:.4f} reached --max-cost ${max_cost}; raise it and --resume {out}")
+                _check_budget(spent, max_cost)
             refill()
     return out
 
@@ -139,7 +174,7 @@ if __name__ == "__main__":
                    help="send the skill as the state string, or as {\"skill_md\": ...} if the backend needs an object")
     p.add_argument("--provider", help="OpenRouter provider slug that serves every call, no fallbacks (e.g. cloudflare)")
     p.add_argument("--workers", type=int, default=1, help="skills scored at once (keep 1 for local Ollama)")
-    p.add_argument("--max-cost", type=float, help="stop when logged hosted spend in this run reaches this many dollars")
+    p.add_argument("--max-cost", type=float, help="stop at this logged dollar amount (serial execution, may exceed by one job)")
     a = p.parse_args()
     print(run(a.n, a.split, a.part, a.seed, a.methods, resume=a.resume, exclude=a.exclude, ids=a.ids, out=a.out,
               backend=a.backend, model=a.model, state_format=a.state_format, provider=a.provider, workers=a.workers, max_cost=a.max_cost))

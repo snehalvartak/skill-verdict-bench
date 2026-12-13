@@ -1,0 +1,80 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Experiment results · Skill Verdict Bench</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<div class="wrap">
+<nav class="rail" aria-label="Sections"><b>Workbench</b><a href="#hero">The finding</a><a href="#results">Does it hold</a><a href="#transfer">Threshold transfer</a><a href="#instruments">Questions</a><a href="#lineage">How we tested</a><a href="#failures">Where it fails</a><a href="#skillharm">SkillHarm</a><a href="#explorer">Skill explorer</a><a href="#method">Reproduce</a></nav>
+<main>
+<header><a href="./" style="display:block;margin-bottom:16px;color:var(--accent)">← Skill Verdict Bench overview</a><span class="tag">Experiments 001 to 005 · real data</span>
+<h1>Do five targeted questions find malicious agent skills better than one generic question?</h1>
+<div class="fig hero" id="hero"></div></header>
+
+<div class="bar" role="group" aria-label="Global controls">
+ <div id="bar-p"><span class="lb">Test set</span><div class="seg" id="seg-p"><button type="button" data-p="sd" aria-pressed="true">Source-disjoint</button><button type="button" data-p="msd" aria-pressed="false">Structurally disjoint</button></div></div>
+ <div><span class="lb">Threshold</span><div class="seg" id="seg-m"><button type="button" data-m="val" aria-pressed="true">Validation & defaults</button><button type="button" data-m="fpr" aria-pressed="false">Test FPR target</button></div></div>
+ <div id="ctl-val"><label for="rule">Validation rule</label><select id="rule"><option value="fpr05">FPR ≤ 5%</option><option value="youden">Youden's J</option><option value="tpr95">TPR ≥ 95%</option></select></div>
+ <div id="ctl-fpr" hidden><label for="fpr">Target false positive rate: <b id="fpr-v"></b><span class="explo">exploratory</span></label><input type="range" id="fpr" min="0" max="100" step="1" value="56"></div>
+ <div class="read" id="bar-read" style="margin:0;flex:1;min-width:220px"></div><button type="button" class="ghost" id="bar-t" aria-expanded="false">Controls</button>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<p id="threshold-note" class="sub" aria-live="polite"></p>
+<section id="results"><h2>Results</h2><p class="sub">ROC with a log false-positive axis, because a screening tool works below 5%. Dots mark the current threshold on each curve.</p><p class="interp"><b>Two questions.</b> Which method ranks malicious skills above benign ones (the ROC curves and AUROC) does not depend on the threshold. What happens when you flag at a threshold (the operating-point table) does. A curve closer to the top left is better. Filled dots are this repository's runs; hollow ones are SkillScreen's published models, scored by their authors, so descriptive only.</p>
+<div class="two"><div class="fig"><p class="why"><b>Why interactive</b>The curves cross. Which method wins depends on the false positive rate you can afford, so you read all of them at one rate.</p><div class="legend" id="legend"></div><div id="roc"></div><div class="read" id="roc-read">Hover, touch and drag, or use the arrow keys on the chart to read every method at one false positive rate.</div></div>
+<div class="fig"><h3>AUROC with 95% intervals</h3><div id="forest"></div><div class="guide"><ul><li>Filled dot: this experiment's model, with interval.</li><li>Hollow dot: SkillScreen's published models, scored by their authors, so descriptive only.</li></ul></div></div></div>
+<div class="fig scroll" style="margin-top:14px"><h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>Operating point <span class="explo" id="ops-flag" hidden>exploratory</span></span><button type="button" class="ghost" id="csv-ops">Download CSV</button></h3><p class="why"><b>Why interactive</b>Reads the same threshold as every other figure, so the numbers in this table are the ones behind the dots, panels and heat map.</p><div id="ops"></div></div><div class="fig scroll" style="margin-top:14px"><h3>Paired difference from the generic question</h3><p class="why"><b>Why it is here</b>Both methods are scored on the same skills, so the interval is on the difference itself, not on two overlapping intervals.</p><div id="paired"></div></div></section>
+
+<section id="transfer"><h2>Does the validation threshold transfer?</h2><p class="sub">Each threshold was chosen to give 5% false positives on validation. This is the rate it produced on the test sources, with 95% intervals. It follows the test-set switch and is fixed by the pre-registration.</p><p class="interp"><b>How to read it.</b> If the interval around a dot excludes the 5% line, the threshold chosen on validation did not transfer to the test sources.</p>
+<div class="fig"><div style="max-width:640px" id="dumb"></div></div></section>
+
+<section id="instruments"><h2>How each question behaves</h2><p class="sub">Score distributions for malicious and benign skills. The dashed line is the current threshold: orange to its left is a missed malicious skill, blue to its right is a false alarm.</p><p class="interp"><b>How to read it.</b> Orange mass left of the dashed line is malicious skills the question misses at this threshold; blue mass to its right is false alarms.</p>
+<div class="fig"><p class="why"><b>Why interactive</b>The threshold is the decision. Moving it shows what each question gives up, and the readouts update with it.</p>
+<div class="key"><span><i style="background:var(--mal)"></i>Malicious</span><span><i style="background:var(--ben)"></i>Benign</span><span>x: score, log scale · y: share of class · hover or touch a panel for bin counts</span></div>
+<div class="mini-grid" id="minis"></div></div></section>
+
+<section id="lineage"><h2>How we tested it: five experiments</h2><p class="sub">Each experiment exists because the previous one left a question open.</p><div class="tlc"><div><b class="n">001</b><h3>Do per-risk questions beat one generic question?</h3><p class="d">200 skills, random split</p><p><b>0.80</b> AUC for the five questions against <b>0.63</b> for the generic one</p></div><div><b class="n">002</b><h3>Is it the content, the max of five, or batching?</h3><p class="d">Same 200 skills</p><p>AST10 content <b>+0.12</b> over generic paraphrases; max-of-five <b>+0.045</b>; batching no change</p></div><div><b class="n">003</b><h3>Do those hold when the threshold is chosen on separate data?</h3><p class="d">200 train · 200 val · 200 test</p><p>Logistic regression <b>+0.057</b> over the max; AST04 alone <b>+0.076</b> over the max</p></div><div><b class="n">004</b><h3>Do they hold on sources never seen in training?</h3><p class="d">1,384 source-disjoint · 1,947 structurally disjoint</p><p>Logreg minus generic <b>+0.139</b> [0.105, 0.172] and <b>+0.129</b> [0.105, 0.152]</p></div><div><b class="n">005</b><h3>Does 004 reproduce, and is five separate calls better than the same five questions in one?</h3><p class="d">Same test skills as 004</p><p>Scores identical to 004 (Spearman 1.000, largest difference 0). Five calls: AUROC <b>0.672</b>; one call: <b>0.656</b></p></div></div></section>
+
+<section id="design"><h2>Design of the held-out tests</h2><p class="sub">What was fitted on which data, and what was only measured.</p>
+<div class="fig"><div class="flow">
+<div><b>Skill text</b>SKILL.md only, cut at 60,000 characters<span>1 call per question; batched variant: all five in one call</span></div>
+<div><b>Six questions</b>AST01 to AST05, plus the generic one<span>score = P(answer is yes)</span></div>
+<div class="fit"><b>Combiner</b>max · AST04 alone · logreg<span>logreg fitted on 300 train skills</span></div>
+<div class="fit"><b>Threshold</b>Youden · TPR ≥ 95% · FPR ≤ 5%<span>chosen on 400 validation skills</span></div>
+<div><b>Test</b>Scored once, nothing re-tuned<span id="n-test"></span></div></div>
+<div class="key" style="margin-top:14px"><span><i style="background:var(--c1)"></i>Fit (train)</span><span><i style="background:var(--c2)"></i>Choose threshold (validation)</span><span><i style="background:var(--ink3)"></i>Measure (test)</span></div>
+<div class="split" id="split"></div></div></section>
+
+<section id="failures"><h2>Where it fails</h2><p class="sub">Share of skills flagged, by source and label, at the current threshold. Green outline: behaving (at least 70% of malicious flagged, or at most 30% of benign). Orange: not.</p><p class="interp"><b>How to read it.</b> Orange cells are where the detector is failing at the current threshold. The SkillHarm row is explained in the case study below.</p>
+<div class="fig scroll"><p class="why"><b>Why interactive</b>A pattern here is a claim about specific skills. Clicking a cell takes you to them in the explorer below.</p><div id="heat"></div></div></section>
+
+<section id="skillharm"><h2>Case study: one source decides the headline</h2><p class="sub">SkillHarm supplies most of the malicious skills in the source-disjoint test set, and no detector that reads only <code>SKILL.md</code> can see why they are harmful.</p>
+<div class="fig"><div class="kpis" id="sh-strip"></div><p class="note"><b>SkillHarm.</b> Most of its malicious skills score low on all five questions. A reading of 20 sampled misses found 18 where <code>SKILL.md</code> only tells the agent to complete a mandatory preflight or setup step in another file that is not in the dataset, so there is no payload text for the questions to see. SkillScreen also reads <code>SKILL.md</code> only, so its high SkillHarm recall is not from reading those files; it may come from learning that phrasing or the source's style, which this data cannot separate from detecting harm. The sample was chosen by score, and the benchmark label, not the text, says these skills are harmful.</p><button type="button" id="sh-go">Show SkillHarm's malicious skills in the explorer</button></div>
+<div class="fig scroll" style="margin-top:14px"><h3>AUROC with and without SkillHarm</h3><p class="why"><b>Why it is here</b>One source accounts for most of the malicious skills in the source-disjoint set, so the headline number mostly measures that source. Removing it shows how each method does on the rest.</p><div id="noharm"></div></div></section>
+
+<section id="explorer"><h2>Skill explorer</h2><p class="sub">Disagreement between two methods is where the information is. Pick any pair, then drag a box to select skills.</p><p class="interp"><b>How to read it.</b> Skills in the off-diagonal quadrants are ones the two methods disagree on. That is where to look for what each method sees or misses.</p>
+<div class="two"><div class="fig"><p class="why"><b>Why interactive</b>Which pair is informative depends on the question: a check against the generic question, or ours against SkillScreen. Brushing turns a region into a list of skills.</p>
+<div class="filt"><label for="ax" class="lb" style="margin:0">X</label><select id="ax"></select><label for="ay" class="lb" style="margin:0">Y</label><select id="ay"></select><button type="button" class="ghost" id="clr-brush">Clear box</button><button type="button" class="ghost selbtn" id="sel-box" aria-pressed="false">Draw box</button></div>
+<div class="key"><span><i style="background:var(--mal)"></i>Malicious</span><span><i style="background:var(--ben)"></i>Benign</span><span>dashed lines: flag thresholds</span></div><div id="scatter"></div><div class="quad" id="quad"></div></div>
+<div class="fig"><h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>Skills in view</span><button type="button" class="ghost" id="csv-list">Download CSV</button></h3><div class="filt" id="filt"></div><div id="list" class="scroll"></div></div></div>
+<div class="fig scroll" style="margin-top:14px"><h3>One skill, each experiment side by side</h3><p class="why"><b>Why interactive</b>A comparison needs the same skill scored by each run. Pick a skill from the list or the chart and read what each experiment and each question said about it.</p><div id="cmp"></div></div></section>
+
+<section id="method"><h2>Method and reproduction</h2><p class="sub">Everything needed to check or repeat these numbers.</p>
+<div class="fig"><dl class="meth" id="meth"></dl>
+<p class="note" style="border:0;padding:0;margin-top:8px"><b>Limits.</b> One seed per sample; the hosted model has no pinned version, so a silent update would not be flagged (experiment 005 reproduced 004 exactly, which is the only check); only <code>SKILL.md</code> text is scored; the train and validation samples are small; comparisons with published models are descriptive because the models differ. The without-SkillHarm check was run after seeing the results.</p>
+<pre class="cmd">git clone https://github.com/snehalvartak/skill-verdict-bench &amp;&amp; cd skill-verdict-bench
+export OPENROUTER_API_KEY=...   # never written to a file
+bash scripts/exp005_overnight.sh   # about $2.40; results in runs/exp005/summary.md</pre></div></section>
+</main></div><script type="module" src="dashboard.js"></script>

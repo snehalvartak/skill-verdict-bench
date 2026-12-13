@@ -106,7 +106,11 @@ The numbers in experiments 001 to 003 come from 200 skills of the `random` split
 
 ## Dataset and attribution
 
-The benchmark is **MaliciousSkillBench** ([Hugging Face](https://huggingface.co/datasets/ProtectSkills/MaliciousSkillBench), [arXiv 2608.19901](https://arxiv.org/abs/2608.19901)), released under CC-BY-4.0 by its authors. This repo downloads it on demand, pinned to revision `d4b42ce` (the one SkillScreen uses) with sha256 checks on new downloads, and does not redistribute it. Files cached before the pin are not re-checked automatically; `python -m svb.data verify` reports whether they match. If you use results from this harness, cite the dataset and its paper. Several upstream sources feed that benchmark; see its README and `source_registry.csv` for their attribution.
+Cite [Skill Verdict Bench](CITATION.cff) for this evaluation software. [REFERENCES.bib](REFERENCES.bib) contains the software, paper and framework citations. See [third-party notices](THIRD_PARTY_NOTICES.md) for license scopes and modifications.
+
+Yue Wang, Yi Liu, Gelei Deng, Ying Zhang, Yuekang Li, Zhenyu Chen and Leo Zhang (2026). [MaliciousSkillBench: A Comprehensive Benchmark for Malicious Agent Skill Detection](https://arxiv.org/abs/2608.19901).
+
+The benchmark is **MaliciousSkillBench** ([Hugging Face](https://huggingface.co/datasets/ProtectSkills/MaliciousSkillBench), [arXiv 2608.19901](https://arxiv.org/abs/2608.19901)), released under CC-BY-4.0 by its authors. This repo downloads it on demand, pinned to revision `d4b42ce` (the one SkillScreen uses) with sha256 checks on new downloads, and distributes selected IDs, labels and source metadata alongside predictions. Skill text is excluded. Files cached before the pin are not re-checked automatically; `python -m svb.data verify` reports whether they match. If you use results from this harness, cite the dataset and its paper. Several upstream sources feed that benchmark; see its README and `source_registry.csv` for their attribution.
 
 The dataset contains real malicious skill text. Treat it as data to read, never as instructions to run.
 
@@ -129,4 +133,4 @@ docs/              spec, plan, experiment logs
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Project software is [MIT licensed](LICENSE). Reused data and reference scores retain their [upstream terms](THIRD_PARTY_NOTICES.md).

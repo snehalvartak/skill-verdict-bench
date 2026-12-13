@@ -13,8 +13,8 @@
 <nav class="rail" aria-label="Sections"><b>On this page</b><a href="#hero">Key findings</a><a href="#results">Performance</a><a href="#prevalence">Alert simulator</a><a href="#reliability">Calibration</a><a href="#transfer">Threshold transfer</a><a href="#instruments">Questions</a><a href="#lineage">Experiments</a><a href="#design">Class mix</a><a href="#failures">Where it fails</a><a href="#skillharm">SkillHarm</a><a href="#explorer">Skill explorer</a><a href="#method">Reproduce</a><a href="#glossary">Glossary</a></nav>
 <main>
 <header>
-<span class="tag">AI agent security &nbsp; / &nbsp; Experiments 001–005</span>
-<h1>Do five questions catch more malicious skills than one?</h1>
+<span class="tag">Decision models &nbsp; / &nbsp; Experiments 001–005</span>
+<h1>Does Clef Flash catch more malicious skills with five questions?</h1>
 <div class="fig hero" id="hero"></div></header>
 
 <a class="sub" href="#glossary">Look up a term in the glossary ↓</a>
@@ -103,12 +103,18 @@
 <div class="fig scroll" style="margin-top:14px"><h3>AUROC with and without SkillHarm</h3><p class="why"><b>Why it is here</b>One source accounts for most of the malicious skills in the source-disjoint set, so the headline number mostly measures that source. Removing it shows how each method does on the rest.</p><div id="noharm"></div></div></section>
 
 <section id="explorer"><h2>Skill explorer</h2><p class="sub">Disagreement between two methods is where the information is. Pick any pair, then drag a box to select skills.</p><p class="interp"><b>How to read it.</b> Skills in the off-diagonal quadrants are ones the two methods disagree on. That is where to look for what each method sees or misses.</p>
-<div class="two"><div class="fig"><p class="why"><b>Why interactive</b>Which pair is informative depends on the question: a check against the generic question, or ours against SkillScreen. Brushing turns a region into a list of skills.</p>
+<div class="two"><div class="fig"><p class="why"><b>Why interactive</b>Compare a single check with the generic question, or compare Clef Flash with SkillScreen. Select a region to see the skills inside it.</p>
 <div class="filt"><label for="ax" class="lb" style="margin:0">X</label><select id="ax"></select><label for="ay" class="lb" style="margin:0">Y</label><select id="ay"></select><button type="button" class="ghost" id="clr-brush">Clear box</button><button type="button" class="ghost selbtn" id="sel-box" aria-pressed="false">Draw box</button></div>
 <div class="key"><span><i style="background:var(--mal)"></i>Malicious</span><span><i style="background:var(--ben)"></i>Benign</span><span>dashed lines: flag thresholds</span></div><div id="scatter"></div><div class="quad" id="quad"></div></div>
 <div class="fig"><h3 style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span>Skills in view</span><button type="button" class="ghost" id="csv-list">Download CSV</button></h3><div class="filt" id="filt"></div><div id="list" class="scroll"></div></div></div>
 <div class="fig scroll" style="margin-top:14px"><h3>One skill, each experiment side by side</h3><p class="why"><b>Why interactive</b>A comparison needs the same skill scored by each run. Pick a skill from the list or the chart and read what each experiment and each question said about it.</p><div id="cmp"></div></div></section>
 
+<section id="credits"><h2>Research credits and licenses</h2>
+<div class="fig">
+<p><b>Benchmark.</b> Wang et al. (2026), <a href="https://arxiv.org/abs/2608.19901">MaliciousSkillBench</a>. Skill Verdict Bench uses IDs, labels, source metadata and splits adapted from <a href="https://huggingface.co/datasets/ProtectSkills/MaliciousSkillBench">ProtectSkills</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. See the <a href="https://huggingface.co/datasets/ProtectSkills/MaliciousSkillBench/blob/d4b42ce5766a6e0359c987cf59c1007cb3795a90/source_registry.csv">source registry</a> for contributing datasets.</p>
+<p><b>Comparison scores.</b> Huang et al. (2026), <a href="https://arxiv.org/abs/2610.17727">SkillScreen</a>. The study follows SkillScreen’s evaluation protocols. The dashboard matches, rounds and summarizes the authors’ <a href="https://github.com/JerroldH/SkillScreen/tree/main/data/predictions">published results</a> for SkillScreen, GPT-5.5 and TypeSafe under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+<p><b>Independent experiments.</b> Snehal Vartak tested question design and score aggregation with Clef Flash. The <a href="https://owasp.github.io/www-project-agentic-skills-top-10/">OWASP Agentic Skills Top 10</a> inspired the five checks. Cloudflare served the hosted model through OpenRouter.</p>
+</div></section>
 <section id="method"><h2>Method and reproduction</h2><p class="sub">Everything needed to check or repeat these numbers.</p>
 <div class="fig"><dl class="meth" id="meth"></dl>
 <p class="note" style="border:0;padding:0;margin-top:8px"><b>Limits.</b> One seed per sample; the hosted model has no pinned version, so a silent update would not be flagged (experiment 005 reproduced 004 exactly, which is the only check); only <code>SKILL.md</code> text is scored; the train and validation samples are small; comparisons with published models are descriptive because the models differ. The without-SkillHarm check was run after seeing the results.</p>

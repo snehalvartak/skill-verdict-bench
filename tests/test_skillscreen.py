@@ -105,8 +105,8 @@ def test_check_run_refuses_wrong_split_or_part(tmp_path):
 def test_report_lists_rows_sources_and_cascade(root):
     res = ss.compare({"h1": (1, 0.3), "h2": (1, 0.05), "f1": (0, 0.02), "f2": (0, 0.4)}, root, "sd", t=0.1)
     out = ss.report(res, 0.1, "direct-s42")
-    assert out.startswith("Skills compared: 4 of SkillScreen's 5. Ours cut at 0.1, theirs at 0.5.")
-    assert "| ours | 4 | 0.500 | 0.500 | 0.500 | 0.500 |" in out
+    assert out.startswith("Skills compared: 4 of SkillScreen's 5. Skill Verdict Bench cutoff 0.1, SkillScreen reference cutoff 0.5.")
+    assert "| Skill Verdict Bench | 4 | 0.500 | 0.500 | 0.500 | 0.500 |" in out
     assert "| SkillFortifyBench | benign | 2 | 1 | 2 |" in out
     assert out.endswith("recall 0.500, FPR 0.500")
 
@@ -114,7 +114,7 @@ def test_cli_compare_checks_split_and_requires_threshold(tmp_path, root, capsys)
     d = _run(tmp_path, [R("h1", 1, {"AST01": 0.3}), R("f1", 0, {"AST01": 0.02})])
     _cfg(d, split="source_disjoint", part="test")
     ss.main(["compare", str(d), "--method", "ast10", "--skillscreen", str(root), "--protocol", "sd", "--threshold", "0.1"])
-    assert "| ours | 2 |" in capsys.readouterr().out
+    assert "| Skill Verdict Bench | 2 |" in capsys.readouterr().out
     with pytest.raises(SystemExit, match="--protocol msd needs split=m_structural_disjoint"):
         ss.main(["compare", str(d), "--method", "ast10", "--skillscreen", str(root), "--protocol", "msd", "--threshold", "0.1"])
     with pytest.raises(SystemExit):
@@ -152,7 +152,7 @@ def test_cli_compare_with_combiner_and_paired_test(tmp_path, root, capsys):
     ss.main(["compare", str(d), "--method", "ast10", "--combine", "AST04", "--skillscreen", str(root),
              "--protocol", "sd", "--threshold", "0.1", "--paired", "direct-s42", "--n-boot", "50"])
     out = capsys.readouterr().out
-    assert "| ours | 2 | 1.000 |" in out and "Paired AUROC, ours - direct-s42: 0.000 [0.000, 0.000] on 2 skills" in out
+    assert "| Skill Verdict Bench | 2 | 1.000 |" in out and "Paired AUROC, Skill Verdict Bench - direct-s42: 0.000 [0.000, 0.000] on 2 skills" in out
     with pytest.raises(SystemExit, match="no SkillScreen file nope.csv"):
         ss.main(["compare", str(d), "--method", "ast10", "--skillscreen", str(root), "--protocol", "sd",
                  "--threshold", "0.1", "--paired", "nope"])
@@ -167,7 +167,7 @@ def test_cli_export_with_combiner_feeds_paired_test(tmp_path, root, capsys):
     assert (tmp_path / "a4.csv").read_text() == "benchmark_id,label,score\nf1,0,0.02\nh1,1,0.3\n"
     ss.main(["compare", str(d), "--method", "ast10", "--combine", "AST04", "--skillscreen", str(root),
              "--protocol", "sd", "--threshold", "0.1", "--paired", str(generic), "--n-boot", "50"])
-    assert f"Paired AUROC, ours - {generic}: 1.000 [1.000, 1.000] on 2 skills" in capsys.readouterr().out
+    assert f"Paired AUROC, Skill Verdict Bench - {generic}: 1.000 [1.000, 1.000] on 2 skills" in capsys.readouterr().out
 def test_compare_default_gate_is_seed_42_for_the_protocol(root):
     pred = root / "data/predictions"
     (pred / "msd/test").mkdir(parents=True)

@@ -68,7 +68,7 @@ Both are fixed for the whole experiment. If the served version changes between r
 **Consequences, stated in advance:**
 - **Not a re-measurement of 001 to 003.** The hosted model may use different weights or precision from the local Q8 build, so 004 says nothing about the local model's numbers.
 - **The probe's frozen 003 weights** (`probe-logreg003`) were fitted on the local model's scores, so that row is indicative only.
-- **Context window.** The hosted context is reported as 24,576 tokens, against our cap of 60,000 characters (about 15,000 tokens). The runner records what the model reads for the longest test skill.
+- **Context window.** The hosted context is reported as 24,576 tokens, against the runner’s cap of 60,000 characters (about 15,000 tokens). The runner records what the model reads for the longest test skill.
 - **Budget.** At about $0.038 per million input tokens, the planned runs should cost about $2 to $5. The runner logs the cost OpenRouter reports for every call, and stops at $5 per run step or $15 in total.
 
 ## Amendment 2 (2026-10-19, before any 004 run was scored)

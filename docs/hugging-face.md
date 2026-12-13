@@ -1,10 +1,14 @@
-# Do five questions catch more malicious AI skills? One dataset source changed the answer
+# Can a decision model spot a malicious skill? Testing Clef Flash with one question versus five
 
-I asked the same model to screen AI agent skills in two ways. First, ask one broad question about malicious intent. Then, ask five specific security questions and combine the scores.
+**By Snehal Vartak**
+
+I tested Clef Flash, a decision model that returns scores for predefined answers. Given the same agent skill, would it do better at judging malicious intent directly or answering five narrower security questions? I compared the single score with a learned combination of the five. The findings apply to this model and these tests.
 
 The five-question approach ranked harmful skills higher than the single question did on two benchmark tests. The gains looked remarkably similar. Then I removed one source of examples from each test.
 
 **On one test, the advantage fell from 0.139 to 0.008 AUROC. On the other, it barely moved.**
+
+[Try the Hugging Face Space](https://huggingface.co/spaces/snehal-vartak/skill-verdict-bench) · [Download the predictions](https://huggingface.co/datasets/snehal-vartak/skill-verdict-bench-predictions) · [Open the notebook](https://huggingface.co/datasets/snehal-vartak/skill-verdict-bench-predictions/blob/main/reproduce.ipynb)
 
 [Explore the interactive results](https://snehalvartak.github.io/skill-verdict-bench/results.html#skillharm) · [Read the experiment log](https://github.com/snehalvartak/skill-verdict-bench/blob/cee9bef12079a234b2a9d832bdbf2ec9539114af/docs/experiments/005-full-method-set.md)
 
@@ -31,7 +35,7 @@ The source-disjoint test holds out sources. The structurally disjoint test also 
 
 The full-test gains use paired scores before rounding. The last column follows the dashboard and uses each method’s available scores. **I chose to remove SkillHarm after seeing the results.** This was an exploratory check.
 
-On the first test, removing SkillHarm left just 111 malicious skills. Both methods then ranked skills well, at 0.961 and 0.970 AUROC. The 95% paired bootstrap interval for the gain ran from −0.009 to +0.027, which includes zero. On the second test the interval ran from +0.097 to +0.143. Resampling individual skills cannot tell us how much results would vary across entirely new sources.
+On the first test, removing SkillHarm left just 111 malicious skills. Both methods then ranked skills well, at 0.961 and 0.970 AUROC. The 95% paired bootstrap interval for the gain ran from −0.009 to +0.027, which includes zero. On the second test the interval ran from +0.097 to +0.143. Resampling individual skills cannot show how much results would vary across entirely new sources.
 
 ## Check the result in a Python notebook
 
@@ -71,3 +75,14 @@ I'd use those numbers to plan a human review queue cautiously. A different mix o
 [Try another cutoff in the dashboard](https://snehalvartak.github.io/skill-verdict-bench/results.html?p=msd#results) or [inspect the raw predictions](https://github.com/snehalvartak/skill-verdict-bench/tree/main/results/exp005).
 
 If you maintain an agent benchmark, how do you label a skill when the evidence for its label lives in a file the model never receives? I'd especially like to hear how you handle those examples when reporting text-only results.
+
+
+## References and attribution
+
+Yue Wang, Yi Liu, Gelei Deng, Ying Zhang, Yuekang Li, Zhenyu Chen and Leo Zhang (2026). [MaliciousSkillBench: A Comprehensive Benchmark for Malicious Agent Skill Detection](https://arxiv.org/abs/2608.19901).
+
+Jerrold Huang, Junwei Quan, Saiyue Lyu, Zihan Guo and Yingqiang Ge (2026). [SkillScreen: High-Recall Screening of Malicious Agent Skills with Decision Models](https://arxiv.org/abs/2610.17727).
+
+I adapted benchmark IDs, labels and source metadata from [ProtectSkills/MaliciousSkillBench](https://huggingface.co/datasets/ProtectSkills/MaliciousSkillBench/tree/d4b42ce5766a6e0359c987cf59c1007cb3795a90) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [source registry](https://huggingface.co/datasets/ProtectSkills/MaliciousSkillBench/blob/d4b42ce5766a6e0359c987cf59c1007cb3795a90/source_registry.csv) for the contributing collections. I followed SkillScreen’s evaluation protocols. For the dashboard, I matched the SkillScreen authors’ published comparison scores by ID, rounded them and summarized them under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The [OWASP Agentic Skills Top 10](https://owasp.github.io/www-project-agentic-skills-top-10/) inspired the five checks. I ran the hosted Clef Flash comparisons through OpenRouter with Cloudflare as the provider.

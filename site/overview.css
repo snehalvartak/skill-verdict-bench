@@ -10,6 +10,7 @@ nav [aria-current],a:hover {text-decoration:underline}
 .intro,.columns,.pair {display:grid; gap:6%; align-items:center}
 .intro {grid-template-columns:1.12fr 1fr; padding:clamp(32px,5vw,76px) 0}
 small {font:bold 12px/1.5 ui-monospace,monospace; text-transform:uppercase; letter-spacing:.09em; color:#096662}
+.byline {font-size:15px;font-weight:600;color:#075958;margin-top:-12px}
 h1,h2,h3,p,figure {margin:0}
 h1 {font:normal clamp(52px,6.1vw,84px)/1.02 Georgia,serif; letter-spacing:-.052em; margin:20px 0 28px; text-wrap:balance}
 p {color:#43575b; margin-top:16px}

@@ -1,6 +1,6 @@
 # Hugging Face release
 
-The [Space](https://huggingface.co/spaces/snehal-vartak/skill-verdict-bench) serves the dashboard and a static [article](https://snehal-vartak-skill-verdict-bench.hf.space/article.html). The [dataset](https://huggingface.co/datasets/snehal-vartak/skill-verdict-bench-predictions) hosts the project predictions and notebook.
+The [Space](https://huggingface.co/spaces/snehal-vartak/skill-verdict-bench) serves the dashboard and a static [article](https://snehal-vartak-skill-verdict-bench.static.hf.space/article.html). The [dataset](https://huggingface.co/datasets/snehal-vartak/skill-verdict-bench-predictions) hosts the project predictions and notebook.
 
 With Python 3.11+ and Pandoc installed, build into a fresh directory from the repository root.
 

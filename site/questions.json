@@ -162,5 +162,35 @@
    "data": "same test skills as 004",
    "model": "clef-flash, hosted via OpenRouter (cloudflare, unpinned)"
   }
- ]
+ ],
+ "composition": {
+  "sd": {
+   "train": {
+    "malicious": 239,
+    "total": 300
+   },
+   "validation": {
+    "malicious": 319,
+    "total": 400
+   },
+   "test": {
+    "malicious": 839,
+    "total": 1384
+   }
+  },
+  "msd": {
+   "train": {
+    "malicious": 231,
+    "total": 300
+   },
+   "validation": {
+    "malicious": 308,
+    "total": 400
+   },
+   "test": {
+    "malicious": 1500,
+    "total": 1947
+   }
+  }
+ }
 }

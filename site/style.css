@@ -16,7 +16,7 @@ section{margin-top:44px}.fig{background:var(--surface);border:1px solid var(--li
 .tag{display:inline-block;font:bold 12px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
 td.na{color:var(--ink3);font-size:12px}
 .note{margin-top:12px;font-size:13px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:10px}.note b{color:var(--ink)}
-svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink3);font:11px var(--mono)}svg .lbl{fill:var(--ink2);font:12px var(--font)}svg .val{fill:var(--ink);font:11px var(--mono)}
+main svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--ink3);font:11px var(--mono)}svg .lbl{fill:var(--ink2);font:12px var(--font)}svg .val{fill:var(--ink);font:11px var(--mono)}
 .grid{stroke:var(--grid);stroke-width:1}.ref{stroke:var(--ink3);stroke-dasharray:3 4}.thr{stroke:var(--ink2);stroke-width:1;stroke-dasharray:4 3}.band{fill:var(--band)}
 .ben-fill{fill:var(--ben);fill-opacity:.55;stroke:var(--ben)}.mal-fill{fill:var(--mal);fill-opacity:.45;stroke:var(--mal)}
 .ben-dot{fill:var(--ben);fill-opacity:.45}.mal-dot{fill:var(--mal);fill-opacity:.55}.brush{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 3}
@@ -87,7 +87,7 @@ body {margin:0 auto}
 .mast,.mast strong,.mast nav {display:flex;align-items:center;gap:12px}
 .mast {max-width:1130px;margin:auto;justify-content:space-between;flex-wrap:wrap;padding:22px 0;border-bottom:1px solid var(--line);letter-spacing:-.03em}
 .mast strong {font-size:17px}
-.mast svg {width:30px}
+.mast svg {display:block;flex:none}
 .mast nav {gap:24px}
 .mast a {font-weight:600;color:var(--accent);text-decoration:none;text-underline-offset:5px}
 .mast a:hover,.mast [aria-current] {text-decoration:underline}

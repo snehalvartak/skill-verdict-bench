@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite Skill Verdict Bench for the evaluation software and the papers in REFERENCES.bib for the underlying benchmark and evaluation protocols."
+type: software
+title: Skill Verdict Bench
+authors:
+  - family-names: Vartak
+    given-names: Snehal
+repository-code: "https://github.com/snehalvartak/skill-verdict-bench"
+url: "https://snehalvartak.github.io/skill-verdict-bench/"
+license: MIT

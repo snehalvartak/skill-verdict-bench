@@ -46,6 +46,16 @@ Higher scores indicate greater concern. Blank cells mean unavailable scores. Nev
 
 Use for evaluation research. The model saw only SKILL.md, so it could miss evidence in linked files. The SkillHarm exclusion was exploratory. Scores can reflect source mix, and the hosted model version was unpinned. Avoid treating scores as calibrated deployment probabilities or using these test rows to tune cutoffs.
 
-## Attribution
+The CSV contains Skill Verdict Bench predictions only. Please credit Snehal Vartak and the upstream researchers when reusing it.
 
-Predictions by Snehal Vartak, Skill Verdict Bench experiment 005. IDs, labels and source metadata adapted from [ProtectSkills, MaliciousSkillBench](https://huggingface.co/datasets/ProtectSkills/MaliciousSkillBench/tree/d4b42ce5766a6e0359c987cf59c1007cb3795a90) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [benchmark paper](https://arxiv.org/abs/2608.19901), its source registry and [SkillScreen protocols](https://github.com/JerroldH/SkillScreen). Please cite the upstream benchmark and Skill Verdict Bench when reusing the export.
+[Third-party notices](./THIRD_PARTY_NOTICES.md) · [BibTeX](./REFERENCES.bib)
+
+## References and attribution
+
+Yue Wang, Yi Liu, Gelei Deng, Ying Zhang, Yuekang Li, Zhenyu Chen and Leo Zhang (2026). [MaliciousSkillBench: A Comprehensive Benchmark for Malicious Agent Skill Detection](https://arxiv.org/abs/2608.19901).
+
+Jerrold Huang, Junwei Quan, Saiyue Lyu, Zihan Guo and Yingqiang Ge (2026). [SkillScreen: High-Recall Screening of Malicious Agent Skills with Decision Models](https://arxiv.org/abs/2610.17727).
+
+We adapted benchmark IDs, labels and source metadata from [ProtectSkills/MaliciousSkillBench](https://huggingface.co/datasets/ProtectSkills/MaliciousSkillBench/tree/d4b42ce5766a6e0359c987cf59c1007cb3795a90) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [source registry](https://huggingface.co/datasets/ProtectSkills/MaliciousSkillBench/blob/d4b42ce5766a6e0359c987cf59c1007cb3795a90/source_registry.csv) for the contributing collections. We followed the SkillScreen evaluation protocols. Only the dashboard includes their published comparison scores, matched by ID, rounded and summarized under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The [OWASP Agentic Skills Top 10](https://owasp.github.io/www-project-agentic-skills-top-10/) inspired the five checks. Snehal Vartak conducted the independent Clef Flash comparisons for Skill Verdict Bench using Cloudflare through OpenRouter.

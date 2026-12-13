@@ -15,6 +15,8 @@ def build(dest, cover):
     dest = Path(dest)
     for kind in ('dataset', 'space'):
         shutil.copytree(ROOT / 'hub' / kind, dest / kind, dirs_exist_ok=True)
+        for name in ('THIRD_PARTY_NOTICES.md', 'REFERENCES.bib', 'CITATION.cff'):
+            shutil.copy(ROOT / name, dest / kind)
     for path in (ROOT / 'site').iterdir():
         if path.suffix in {'.html', '.css', '.js', '.json'}:
             shutil.copy(path, dest / 'space')

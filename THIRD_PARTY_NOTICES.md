@@ -1,6 +1,6 @@
 # Research credits and third-party materials
 
-Snehal Vartak developed Skill Verdict Bench to test how question design, score aggregation, thresholds and dataset composition affect a decision model’s verdicts. The MIT license covers this project's software. The following terms apply to the reused materials.
+Snehal Vartak developed Skill Verdict Bench to test how question design, score aggregation, thresholds and dataset composition affect a decision model’s verdicts. The [MITNC-1.0 license](LICENSE) covers current releases of this project's original software; previously granted MIT rights remain unchanged. The following terms apply to the reused materials.
 
 ## Benchmark and source collections
 

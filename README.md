@@ -133,4 +133,4 @@ docs/              spec, plan, experiment logs
 
 ## License
 
-Project software is [MIT licensed](LICENSE). Reused data and reference scores retain their [upstream terms](THIRD_PARTY_NOTICES.md).
+Original project software is [MITNC-1.0 licensed](LICENSE). MITNC is source-available, not OSI open source. The change does not revoke previously granted rights. Reused data and reference scores retain their [upstream terms](THIRD_PARTY_NOTICES.md).
